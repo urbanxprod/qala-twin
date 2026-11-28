@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qala Twin — Бостандыкский район</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.18.0/dist/maplibre-gl.css" />
+  <style>
+    :root{--bg:#07111f;--panel:#0d1b2d;--line:rgba(185,214,238,.12);--text:#eff7ff;--muted:#8ea6be;--cyan:#37d6e8;--lime:#a4e875;--amber:#ffbd59;--coral:#ff7180;--violet:#ae8cff;--pro-blue:#2563eb;--pro-glow:rgba(55,214,232,.35)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}.app{min-height:100vh;display:grid;grid-template-columns:238px minmax(0,1fr)}
+    .sidebar{min-height:100vh;padding:27px 16px 18px;border-right:1px solid var(--line);background:linear-gradient(180deg,#081625,#071321);display:flex;flex-direction:column;gap:25px}.brand{display:flex;align-items:center;gap:10px;padding:0 10px;font-size:17px;font-weight:700;letter-spacing:-.2px}.brand-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,#49e5ec,#3876dc);box-shadow:0 0 23px #37d6e855;position:relative}.brand-mark:before,.brand-mark:after{content:"";position:absolute;border:1.5px solid #fff;border-radius:3px;transform:skewY(-18deg)}.brand-mark:before{inset:8px 7px}.brand-mark:after{inset:5px 10px 11px 4px;opacity:.72}.nav-label{color:#647c95;text-transform:uppercase;font-size:10px;font-weight:700;letter-spacing:1.05px;padding:0 10px;margin-bottom:5px}nav{display:grid;gap:4px}.nav-item{border:0;background:transparent;text-align:left;padding:10px;border-radius:8px;color:#9bb0c4;display:flex;gap:11px;align-items:center;font:inherit;cursor:pointer}.nav-item:hover,.nav-item.active{background:#123147;color:#ecfbff}.nav-item.active{box-shadow:inset 2px 0 var(--cyan)}.nav-icon{width:17px;text-align:center;color:inherit}.location-card{margin-top:auto;padding:14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,#112c45,#0a192b)}.location-card strong{display:block;font-size:13px}.location-card span{display:block;margin-top:4px;color:var(--muted);font-size:11px}.pulse{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+    main{padding:25px 30px 35px;max-width:1740px;width:100%;margin:auto;overflow:hidden}.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:20px}h1{font-size:24px;letter-spacing:-.55px;margin:0 0 3px}.subtitle{color:var(--muted);font-size:13px}.top-actions{display:flex;gap:9px;align-items:center}.date-pill,.scale-pill{padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-size:12px;color:#b6c8d8}.button{appearance:none;border:0;border-radius:8px;background:var(--cyan);color:#06202b;font:600 12px inherit;padding:10px 14px;cursor:pointer;box-shadow:0 8px 24px #37d6e833}.button:hover{filter:brightness(1.08)}
+    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.metric{min-width:0;padding:14px 15px;border:1px solid var(--line);border-radius:12px;background:var(--panel);position:relative;overflow:hidden}.metric:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent,var(--cyan))}.metric-label{color:var(--muted);font-size:11px}.metric-value{font-size:25px;font-weight:650;letter-spacing:-1px;margin:2px 0 3px;font-variant-numeric:tabular-nums}.metric-foot{font-size:11px;color:var(--lime);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.metric-foot.warn{color:var(--amber)}
+    .studio{display:grid;grid-template-columns:minmax(590px,1.8fr) minmax(310px,.76fr);gap:16px}.panel{border:1px solid var(--line);border-radius:14px;background:var(--panel)}.map-panel{min-height:640px;display:flex;flex-direction:column}.panel-header{padding:16px 17px 11px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.eyebrow{color:var(--cyan);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}.panel-title{font-size:15px;font-weight:650;margin-top:2px}.panel-note{font-size:11px;color:var(--muted);margin-top:2px}.district-meta{font-size:11px;color:#a9c3d7;text-align:right;line-height:1.55}.district-meta strong{color:var(--text);font-weight:600}.map-wrap{position:relative;flex:1;min-height:525px;margin:0 10px 10px;border-radius:11px;overflow:hidden;background:radial-gradient(circle at 50% 0,#19405f 0,#0a2035 48%,#061422 100%)}#city{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.map-wrap.dragging #city{cursor:grabbing}.map-top{position:absolute;inset:13px 13px auto;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}.map-chip{padding:7px 9px;background:#091b2ddc;border:1px solid #bcdff022;border-radius:7px;color:#a9c4d7;font-size:10px;letter-spacing:.35px}.map-chip b{color:#e6f7ff;font-weight:600}.layers{display:flex;gap:5px;pointer-events:auto}.layer{border:1px solid #c4e8f01e;border-radius:7px;background:#0a1a2dd6;color:#8fa6bc;padding:7px 8px;font:500 10px inherit;cursor:pointer}.layer.active{border-color:#37d6e855;background:#113749;color:#d9f8fa}.layer i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;background:currentColor}.map-label{position:absolute;pointer-events:none;font-size:10px;font-weight:600;letter-spacing:.7px;color:#e5dbff;text-shadow:0 1px 4px #06121f;white-space:nowrap}.map-label.subtle{color:#a9cad6;font-size:9px;letter-spacing:.3px;font-weight:500}.map-tools{position:absolute;left:13px;bottom:13px;display:flex;gap:6px}.map-tools button{padding:7px 9px;border:1px solid #bddfed2a;border-radius:7px;color:#c9dce8;background:#071624dc;font:500 11px inherit;cursor:pointer}.map-tools button:hover{background:#16344b}.map-hint{position:absolute;left:50%;bottom:17px;transform:translateX(-50%);color:#b1c7d6b5;font-size:10px;white-space:nowrap;pointer-events:none}.compass{position:absolute;right:15px;bottom:14px;width:38px;height:38px;border:1px solid #b9e6ed30;border-radius:50%;background:#071726d9;color:#cce6f3;display:grid;place-items:center;font-size:10px;pointer-events:none}.compass:after{content:"";position:absolute;width:1px;height:21px;background:var(--cyan);top:5px}.project-tag{position:absolute;right:65px;bottom:14px;border:1px solid #ae8cff61;background:#161237de;color:#e5d9ff;border-radius:7px;padding:8px 10px;font-size:10px}.project-tag b{color:#cdbaff}
+    .right-col{display:grid;gap:16px;align-content:start}.scenario,.impact,.focus{padding:17px}.section-title{font-size:15px;font-weight:650;margin:0}.section-description{color:var(--muted);font-size:11px;margin:3px 0 14px}.field{margin-top:13px}.field-head{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:6px}.field-head span{color:#c9d9e5}.field-head output{font-variant-numeric:tabular-nums;color:var(--cyan)}input[type=range]{width:100%;accent-color:var(--cyan);cursor:pointer}.choice-row{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.choice-row button{padding:8px 4px;border:1px solid transparent;border-radius:7px;background:#112238;color:#9fb4c8;font:500 10px inherit;cursor:pointer}.choice-row button.active{color:#d9fbfd;background:#153d49;border-color:#37d6e85a}.scenario-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:17px;padding-top:13px;border-top:1px solid var(--line)}.scenario-status{color:var(--muted);font-size:10px}.scenario-status b{color:var(--lime);font-weight:600}
+    .impact-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.risk{padding:4px 7px;border-radius:999px;background:#ffbd591d;color:#ffd28c;font-size:10px;white-space:nowrap}.impact-list{display:grid;gap:12px;margin-top:14px}.impact-row{display:grid;grid-template-columns:1fr auto;gap:5px;font-size:11px}.impact-row label{color:#c2d4e2}.impact-row b{font-variant-numeric:tabular-nums}.track{grid-column:1/-1;height:5px;border-radius:10px;background:#21364b;overflow:hidden}.fill{height:100%;border-radius:inherit;transition:width .4s ease;background:var(--fill,var(--cyan))}.recommendation{padding-top:12px;margin-top:13px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.recommendation b{display:block;color:#d4e7f2;font-size:11px;margin-bottom:3px}
+    .focus{padding-bottom:13px}.focus-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.focus-row:last-child{border:0}.focus-icon{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;background:#133048;color:var(--cyan);font-size:14px}.focus-name{font-size:11px;font-weight:600}.focus-meta{font-size:10px;color:var(--muted)}.focus-status{margin-left:auto;color:var(--lime);font-size:10px}.focus-status.plan{color:var(--cyan)}
+    .bottom-grid{display:grid;grid-template-columns:1.22fr .78fr;gap:16px;margin-top:16px}.bottom-panel{padding:17px}.chart-header{display:flex;justify-content:space-between;align-items:flex-start}.chart-legend{font-size:10px;color:var(--muted)}.chart-legend i{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:2px;background:var(--cyan)}.demand-chart{height:143px;padding-top:10px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;border-bottom:1px solid #84a4bc35}.demand-group{height:100%;display:flex;align-items:flex-end;gap:5px;position:relative;padding-bottom:18px}.demand-group:after{content:attr(data-year);position:absolute;bottom:0;left:0;color:var(--muted);font-size:10px}.bar{width:13px;max-height:100%;border-radius:4px 4px 0 0;background:#31566e}.bar.actual{background:linear-gradient(#4be0eb,#1b8fa6)}.bar.project{background:linear-gradient(#bfa8ff,#7256cd)}.table{width:100%;border-collapse:collapse;margin-top:6px;font-size:11px}.table th{color:var(--muted);font-weight:500;text-align:left;padding:6px 0}.table td{padding:8px 0;border-top:1px solid var(--line);color:#d5e5ef}.table td:last-child{text-align:right;font-variant-numeric:tabular-nums}.trend{color:var(--amber)}
+    #city{position:absolute;inset:0;width:100%;height:100%}.map-top{z-index:2}.layers{flex-wrap:wrap;justify-content:flex-end}.map-tools{z-index:2}.map-tools button{background:#071624ed}.map-hint{bottom:18px;color:#f0f5f5;text-shadow:0 1px 4px #000;z-index:2}.map-context{position:absolute;top:57px;left:13px;z-index:2;padding:6px 8px;border-radius:7px;background:#071624ed;border:1px solid #bddfed25;color:#d7e9f2;font-size:10px;pointer-events:none}.project-tag{z-index:2;right:14px;bottom:45px}.maplibregl-ctrl-attrib{font-size:10px!important}.maplibregl-ctrl-bottom-right{z-index:2}.maplibregl-ctrl-top-right{top:48px!important}
+    @media(max-width:1120px){.app{grid-template-columns:68px minmax(0,1fr)}.sidebar{padding:24px 10px}.brand{justify-content:center;padding:0}.brand span,.nav-label,.nav-item span,.location-card,.plan-badge-card{display:none}.nav-item{justify-content:center}.studio{grid-template-columns:1fr}.right-col{grid-template-columns:1fr 1fr}.map-panel{min-height:575px}}@media(max-width:760px){.app{display:block}.sidebar{display:none}main{padding:17px 13px 28px}.topbar{align-items:flex-start}.date-pill{display:none}.metrics{grid-template-columns:1fr 1fr}.studio,.right-col,.bottom-grid{grid-template-columns:1fr}.map-panel{min-height:500px}.map-wrap{min-height:425px}.district-meta{display:none}.layers{flex-wrap:wrap;justify-content:flex-end}.map-hint{display:none}.top-actions .scale-pill{display:none}}
+    .map-wrap{background:#e8e4db}.map-chip,.layer,.map-tools button,.map-context{background:#f7faf7ed;color:#294456;border-color:#334d5a45;box-shadow:0 1px 5px #18334820}.map-chip b{color:#172d3b}.layer.active{background:#d8f2f1;color:#123f4b;border-color:#167e91}.map-tools button:hover{background:#e2f2f2}.map-hint{color:#263e4c;text-shadow:0 1px 3px #ffffffc9}.map-context.warn{border-color:#cf8730;color:#74490d}.project-tag{background:#f5f0ffed;color:#39286e;border-color:#7454b56b}.project-tag b{color:#5537a4}.maplibregl-ctrl-attrib{background:#f7faf7e8!important;color:#354b58!important}.maplibregl-ctrl-attrib a{color:#174f66!important}.maplibregl-ctrl-group{background:#f7faf7!important}
+    .designer{display:grid;gap:10px}.designer label{display:grid;gap:5px;font-size:11px;color:#c9d9e5}.designer select,.designer input[type=text],.designer input[type=number]{width:100%;border:1px solid #bddfed2a;border-radius:7px;background:#101f31;color:var(--text);padding:9px 10px;font:inherit;font-size:12px;outline:none}.size-fields label{font-size:9px}.size-fields input{min-width:0}.designer select:focus,.designer input[type=text]:focus{border-color:#37d6e877;box-shadow:0 0 0 2px #37d6e81a}.designer .field{margin-top:2px}.designer-help{font-size:10px;color:var(--muted);line-height:1.45;min-height:28px}.designer>#placeObject{width:100%;padding:11px}.designer .button.armed{background:#f0b95f;color:#302108}.scenario-list{display:grid;gap:7px;margin-top:11px;max-height:210px;overflow:auto}.scenario-empty{border:1px dashed #7890a532;border-radius:8px;padding:10px;color:var(--muted);font-size:10px;line-height:1.45}.scenario-item{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:8px;background:#0a1726;cursor:pointer}.scenario-dot{width:8px;height:8px;border-radius:50%;background:var(--item-color,var(--violet))}.scenario-item strong{display:block;font-size:11px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.scenario-item small{display:block;color:var(--muted);font-size:9px;margin-top:2px}.scenario-actions{display:flex;gap:4px}.scenario-remove,.scenario-edit{width:25px;height:25px;border:1px solid var(--line);border-radius:6px;background:transparent;color:#c2d4e2;font-size:13px;cursor:pointer}.scenario-remove{font-size:15px}.scenario-remove:hover{background:#622d3b;color:white}.scenario-edit:hover{background:#17475a;color:#baf5f4}.scenario-total{display:flex;justify-content:space-between;gap:10px;padding-top:9px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}.scenario-total strong{color:#e9f6fb;font-variant-numeric:tabular-nums}.impact-row b{max-width:180px;text-align:right;font-size:10px;line-height:1.35}.map-wrap.placing #city{cursor:crosshair}.report-note{font-size:10px;color:var(--muted);margin-top:9px}
+    .global-search{position:relative;width:clamp(210px,24vw,350px)}.search-input-wrap{height:39px;display:flex;align-items:center;gap:8px;padding:0 5px 0 11px;background:#0d1b2d;border:1px solid #b9d4e627;border-radius:9px;color:var(--cyan)}.search-input-wrap input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:11px}.search-input-wrap input::placeholder{color:#8097ad}.search-input-wrap button{border:0;border-radius:6px;background:#173c4e;color:#d8f7fa;padding:7px 10px;font:600 10px inherit;cursor:pointer}.search-results{position:absolute;top:calc(100% + 7px);left:0;right:0;z-index:30;display:grid;gap:4px;padding:6px;border:1px solid var(--line);border-radius:10px;background:#0c1929;box-shadow:0 14px 35px #0209138c}.search-results[hidden]{display:none}.search-result{border:0;border-radius:7px;padding:9px;text-align:left;background:transparent;color:var(--text);font:inherit;cursor:pointer}.search-result:hover{background:#17384b}.search-result strong{display:block;font-size:11px}.search-result small{display:block;margin-top:2px;color:var(--muted);font-size:9px}.city-object-card .object-primary{font-size:14px;font-weight:650}.object-type{font-size:10px;color:var(--cyan);margin-top:3px}.object-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.object-fact{padding:9px;border:1px solid var(--line);border-radius:8px;background:#091726}.object-fact span{display:block;color:var(--muted);font-size:9px}.object-fact strong{display:block;margin-top:3px;font-size:12px}.object-approx{margin-top:10px;color:var(--muted);font-size:9px;line-height:1.5}.variant-save{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:12px}.variant-save input{min-width:0;border:1px solid var(--line);border-radius:7px;background:#101f31;color:var(--text);padding:8px;font:inherit;font-size:10px}.variant-save button,.compare-controls button{border:1px solid #37d6e84a;border-radius:7px;background:#123c4a;color:#d9f8fa;padding:8px 10px;font:600 10px inherit;cursor:pointer}.variant-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.variant-chip{padding:4px 7px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:9px}.compare-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-top:12px}.compare-controls select{min-width:0;border:1px solid var(--line);border-radius:7px;background:#101f31;color:var(--text);padding:8px;font:inherit;font-size:10px}.compare-table{width:100%;margin-top:12px;border-collapse:collapse;font-size:10px}.compare-table th,.compare-table td{padding:8px 5px;border-top:1px solid var(--line);text-align:right}.compare-table th:first-child,.compare-table td:first-child{text-align:left;color:var(--muted)}.compare-empty{margin-top:12px;padding:12px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font-size:10px}.assistant-launch{position:fixed;right:24px;bottom:22px;z-index:40;border:0;border-radius:999px;background:#19bbc7;color:#06222b;padding:13px 17px;font:650 12px inherit;box-shadow:0 8px 30px #0313247a;cursor:pointer}.assistant-panel{position:fixed;right:24px;bottom:82px;z-index:41;width:min(370px,calc(100vw - 28px));border:1px solid #264257;border-radius:15px;background:#0c1929;color:var(--text);box-shadow:0 18px 55px #020913b8;overflow:hidden}.assistant-panel[hidden]{display:none}.assistant-head{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border-bottom:1px solid var(--line)}.assistant-head strong{font-size:12px}.assistant-head small{display:block;color:var(--muted);font-size:9px}.assistant-close{border:0;background:transparent;color:#a9c2d5;font-size:18px;cursor:pointer}.assistant-messages{height:280px;overflow:auto;padding:12px;display:grid;align-content:start;gap:8px}.assistant-message{max-width:92%;padding:9px 10px;border-radius:10px;background:#13283a;color:#d9e8f1;font-size:10px;line-height:1.5}.assistant-message.user{justify-self:end;background:#174655;color:#e5fbfc}.assistant-form{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}.assistant-form input{min-width:0;flex:1;border:1px solid var(--line);border-radius:7px;background:#101f31;color:white;padding:9px;font:inherit;font-size:10px}.assistant-form button{border:0;border-radius:7px;background:var(--cyan);color:#06202b;padding:8px 12px;font:600 10px inherit;cursor:pointer}.data-status{display:inline-flex;align-items:center;gap:5px;color:var(--lime);font-size:9px}.data-status:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+    .layer-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}.layer-toggle{display:flex;align-items:center;gap:7px;min-width:0;text-align:left;padding:8px;border:1px solid var(--line);border-radius:7px;background:#091726;color:#c1d3df;font:inherit;font-size:10px;cursor:pointer}.layer-toggle.active{background:#113045;border-color:#37d6e83b;color:#e9f7fc}.layer-toggle i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--dot)}.layer-toggle.unavailable{opacity:.48;cursor:not-allowed}.layer-note{margin-top:8px;font-size:9px}.development-fields{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.development-fields[hidden]{display:none}.development-fields label{min-width:0;font-size:9px}.development-fields input,.designer .year-input{width:100%;min-width:0;border:1px solid #bddfed2a;border-radius:7px;background:#101f31;color:var(--text);padding:8px;font:inherit;font-size:11px}.traffic-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}.traffic-summary div{padding:10px;border:1px solid var(--line);border-radius:8px;background:#091726}.traffic-summary span{display:block;color:var(--muted);font-size:9px}.traffic-summary strong{display:block;margin-top:5px;font-size:15px}.range-label{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:13px;font-size:10px;color:#d5e3ed}.range-label output{color:var(--cyan)}.range-label input{grid-column:1/-1;width:100%;accent-color:var(--cyan)}.object-empty{margin-top:10px;padding:11px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font-size:10px;line-height:1.5}.object-empty[hidden],#objectDetails[hidden]{display:none}.bottom-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.assistant-launch:hover{filter:brightness(1.08)}
+    .button.secondary{background:#133047;color:#d6e8f4;border:1px solid #bddfed2a;box-shadow:none}.button.secondary:hover{background:#1b405a}
+
+    /* === СМЕНИТЬ ПЛАН / МОНЕТИЗАЦИЯ QALA TWIN === */
+    .upgrade-pill-btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:9px 16px;border-radius:999px;border:1px solid rgba(96,165,250,.55);
+      background:linear-gradient(135deg,#1d4ed8 0%,#2563eb 52%,#0284c7 100%);
+      color:#f0f8ff;font:600 12px inherit;cursor:pointer;
+      box-shadow:0 4px 20px rgba(37,99,235,.45),inset 0 1px 0 rgba(255,255,255,.22);
+      transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+      white-space:nowrap;
+    }
+    .upgrade-pill-btn:hover{
+      transform:translateY(-1px);filter:brightness(1.08);
+      box-shadow:0 8px 26px rgba(55,214,232,.42),inset 0 1px 0 rgba(255,255,255,.32);
+    }
+    .upgrade-pill-btn .spark{color:#7ef3ff;font-size:14px;line-height:1}
+    .sidebar .upgrade-pill-btn{width:100%;margin-top:6px;padding:10px 12px}
+
+    .plan-badge-card{
+      padding:12px 13px;border-radius:12px;
+      border:1px solid rgba(55,214,232,.25);
+      background:linear-gradient(145deg,rgba(19,49,74,.75),rgba(10,23,40,.9));
+      font-size:11px;
+    }
+    .plan-badge-card .plan-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+    .plan-badge-tag{
+      display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;
+      font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
+      background:rgba(142,166,190,.16);color:#b7cde0;
+    }
+    .plan-badge-tag.pro{
+      background:linear-gradient(90deg,rgba(55,214,232,.22),rgba(174,140,255,.25));
+      color:#7df3ff;border:1px solid rgba(55,214,232,.45);
+    }
+    .plan-badge-desc{margin-top:6px;color:var(--muted);font-size:10.5px;line-height:1.4}
+
+    /* Полноэкранная вкладка / оверлей тарифов */
+    .pricing-overlay{
+      position:fixed;inset:0;z-index:100;
+      background:radial-gradient(circle at 50% -10%,#133457 0%,#081424 46%,#050c17 100%);
+      overflow-y:auto;padding:28px 20px 64px;
+      animation:fadeInOverlay .22s ease;
+    }
+    .pricing-overlay[hidden]{display:none}
+    @keyframes fadeInOverlay{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .pricing-container{max-width:1160px;margin:0 auto}
+    .pricing-topbar{
+      display:flex;justify-content:space-between;align-items:center;gap:14px;
+      margin-bottom:28px;padding-bottom:16px;border-bottom:1px solid var(--line);
+    }
+    .pricing-back-btn{
+      display:inline-flex;align-items:center;gap:8px;padding:9px 14px;
+      border-radius:10px;border:1px solid var(--line);background:#0d1f35;
+      color:#dcecf8;font:500 12px inherit;cursor:pointer;
+    }
+    .pricing-back-btn:hover{background:#153050;border-color:rgba(55,214,232,.4)}
+
+    .pricing-hero{text-align:center;max-width:780px;margin:0 auto 34px}
+    .pricing-eyebrow{
+      display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
+      background:rgba(55,214,232,.12);border:1px solid rgba(55,214,232,.3);
+      color:var(--cyan);font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+      margin-bottom:14px;
+    }
+    .pricing-hero h2{
+      font-size:clamp(24px,3.6vw,38px);font-weight:750;line-height:1.18;letter-spacing:-.7px;margin:0 0 12px;
+      background:linear-gradient(180deg,#ffffff 20%,#a9d8f5 100%);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    }
+    .pricing-hero p{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0}
+
+    /* Единый блок включённых возможностей (без деления на уровни) */
+    .unified-perks{
+      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+      background:rgba(13,27,45,.82);border:1px solid rgba(55,214,232,.2);
+      border-radius:16px;padding:16px 20px;margin-bottom:28px;
+    }
+    .perk-chip{display:flex;align-items:center;gap:10px;font-size:12px;color:#dcebf7}
+    .perk-chip i{
+      flex:none;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;
+      background:rgba(164,232,117,.16);color:var(--lime);font-style:normal;font-weight:700;font-size:12px;
+    }
+
+    /* 3 карточки: День, Месяц, Год */
+    .plans-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+    .plan-card{
+      position:relative;display:flex;flex-direction:column;justify-content:space-between;
+      border-radius:20px;padding:26px 24px 24px;
+      background:linear-gradient(180deg,#10233b 0%,#0b182a 100%);
+      border:1px solid rgba(185,214,238,.16);
+      box-shadow:0 16px 40px rgba(2,8,18,.45);
+      transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+    }
+    .plan-card:hover{
+      transform:translateY(-4px);
+      border-color:rgba(55,214,232,.48);
+      box-shadow:0 22px 50px rgba(7,24,44,.75);
+    }
+    .plan-card.featured{
+      border:1.5px solid #37d6e8;
+      background:linear-gradient(180deg,#132d4c 0%,#0b1a2e 100%);
+      box-shadow:0 20px 55px rgba(55,214,232,.18);
+    }
+    .plan-ribbon{
+      position:absolute;top:-12px;right:20px;padding:4px 12px;border-radius:999px;
+      font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+      background:linear-gradient(90deg,#37d6e8,#2563eb);color:#041522;
+      box-shadow:0 4px 14px rgba(55,214,232,.4);
+    }
+    .plan-ribbon.save{background:linear-gradient(90deg,#a4e875,#22c55e);color:#062110}
+    .plan-period-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--cyan);margin-bottom:6px}
+    .plan-title{font-size:21px;font-weight:700;margin:0 0 8px;color:#fff}
+    .plan-subtitle{font-size:12px;color:var(--muted);margin:0 0 18px;min-height:34px}
+    .plan-price-row{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+    .plan-price{font-size:36px;font-weight:800;letter-spacing:-1px;color:#ffffff;font-variant-numeric:tabular-nums}
+    .plan-currency{font-size:18px;font-weight:700;color:var(--cyan)}
+    .plan-per{font-size:13px;color:var(--muted)}
+    .plan-billing-note{font-size:11px;color:#8faac2;margin-bottom:20px}
+    .plan-features{list-style:none;padding:16px 0 0;margin:0 0 24px;border-top:1px solid var(--line);display:grid;gap:10px;font-size:12.5px;color:#d6e6f3}
+    .plan-features li{display:flex;align-items:flex-start;gap:9px}
+    .plan-features li span.check{color:var(--cyan);font-weight:700}
+
+    /* Контрастная кнопка другого цвета «Оформить подписку» */
+    .subscribe-cta-btn{
+      width:100%;padding:14px 18px;border:0;border-radius:12px;
+      background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 50%,#0284c7 100%);
+      color:#ffffff;font:700 13.5px inherit;letter-spacing:.2px;cursor:pointer;
+      box-shadow:0 8px 24px rgba(37,99,235,.48),inset 0 1px 0 rgba(255,255,255,.25);
+      transition:transform .15s ease,filter .15s ease,box-shadow .15s ease;
+    }
+    .subscribe-cta-btn:hover{
+      filter:brightness(1.12);transform:translateY(-1px);
+      box-shadow:0 12px 30px rgba(37,99,235,.65);
+    }
+    .plan-card.featured .subscribe-cta-btn{
+      background:linear-gradient(135deg,#0ea5e9 0%,#2563eb 100%);
+      box-shadow:0 10px 28px rgba(14,165,233,.5);
+    }
+
+    /* Пробная подписка на 7 дней в самом низу */
+    .trial-banner{
+      margin-top:26px;border-radius:20px;padding:24px 28px;
+      background:linear-gradient(135deg,rgba(174,140,255,.14) 0%,rgba(16,35,59,.95) 48%,rgba(55,214,232,.14) 100%);
+      border:1px solid rgba(174,140,255,.42);
+      display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+      box-shadow:0 14px 36px rgba(3,10,22,.5);
+    }
+    .trial-info{max-width:680px}
+    .trial-badge{
+      display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+      background:rgba(174,140,255,.22);color:#dfd0ff;font-size:10.5px;font-weight:700;
+      text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;
+    }
+    .trial-info h3{margin:0 0 6px;font-size:20px;font-weight:700;color:#fff}
+    .trial-info p{margin:0;font-size:13px;color:#b8cde0;line-height:1.5}
+    .trial-action{display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-width:240px}
+    .trial-price{font-size:24px;font-weight:800;color:#ffffff}
+    .trial-price small{font-size:12px;font-weight:500;color:var(--muted)}
+    .trial-cta-btn{
+      width:100%;padding:13px 22px;border:0;border-radius:12px;
+      background:linear-gradient(135deg,#7c3aed 0%,#4f46e5 100%);
+      color:#ffffff;font:700 13.5px inherit;cursor:pointer;
+      box-shadow:0 8px 24px rgba(124,58,237,.48),inset 0 1px 0 rgba(255,255,255,.25);
+      transition:transform .15s ease,filter .15s ease;
+    }
+    .trial-cta-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+
+    /* === МОДАЛЬНОЕ ОКНО ОПЛАТЫ (CHECKOUT) === */
+    .checkout-backdrop{
+      position:fixed;inset:0;z-index:120;
+      background:rgba(3,9,18,.82);backdrop-filter:blur(8px);
+      display:grid;place-items:center;padding:16px;overflow-y:auto;
+    }
+    .checkout-backdrop[hidden]{display:none}
+    .checkout-modal{
+      width:100%;max-width:500px;border-radius:20px;
+      background:linear-gradient(180deg,#0f2137 0%,#091524 100%);
+      border:1px solid rgba(55,214,232,.32);
+      box-shadow:0 26px 70px rgba(0,0,0,.75);
+      overflow:hidden;animation:fadeInOverlay .2s ease;
+    }
+    .checkout-header{
+      padding:18px 22px;border-bottom:1px solid var(--line);
+      display:flex;justify-content:space-between;align-items:center;gap:12px;
+      background:rgba(7,17,31,.65);
+    }
+    .checkout-header h3{margin:0;font-size:16px;font-weight:700}
+    .checkout-header span{display:block;font-size:11px;color:var(--cyan);margin-top:2px}
+    .checkout-close{
+      width:32px;height:32px;border-radius:8px;border:1px solid var(--line);
+      background:transparent;color:#9fb6ca;font-size:18px;cursor:pointer;display:grid;place-items:center;
+    }
+    .checkout-close:hover{background:#18324d;color:#fff}
+
+    .checkout-steps{
+      display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;
+      padding:12px 22px;background:#081322;border-bottom:1px solid var(--line);font-size:11px;
+    }
+    .step-pill{
+      display:flex;align-items:center;gap:6px;color:#6d869e;font-weight:600;
+    }
+    .step-pill.active{color:var(--cyan)}
+    .step-pill.done{color:var(--lime)}
+    .step-num{
+      width:19px;height:19px;border-radius:50%;display:grid;place-items:center;
+      font-size:10px;background:#132840;color:inherit;border:1px solid currentColor;
+    }
+
+    .checkout-body{padding:22px}
+    .order-summary-box{
+      display:flex;justify-content:space-between;align-items:center;gap:12px;
+      padding:14px 16px;border-radius:12px;background:#081423;
+      border:1px solid rgba(55,214,232,.22);margin-bottom:18px;
+    }
+    .order-summary-box strong{display:block;font-size:13.5px;color:#fff}
+    .order-summary-box small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+    .order-summary-price{font-size:20px;font-weight:800;color:var(--cyan);white-space:nowrap}
+
+    .pay-methods{display:grid;gap:10px;margin-bottom:20px}
+    .pay-method{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);
+      background:#0b1a2d;color:#e6f2fc;cursor:pointer;text-align:left;font:inherit;
+      transition:border-color .15s ease,background .15s ease;
+    }
+    .pay-method:hover{border-color:rgba(55,214,232,.45);background:#10253f}
+    .pay-method.selected{border-color:var(--cyan);background:#122c49;box-shadow:0 0 0 1px var(--cyan)}
+    .pay-method-left{display:flex;align-items:center;gap:12px}
+    .pay-icon{
+      width:38px;height:28px;border-radius:7px;display:grid;place-items:center;
+      font-weight:800;font-size:11px;background:#163454;color:#7eeeff;border:1px solid rgba(255,255,255,.12);
+    }
+    .pay-icon.kaspi{background:#f14635;color:#fff;border:0}
+    .pay-icon.wallet{background:#1e293b;color:#fff}
+    .pay-method-title{font-weight:650;font-size:13px;display:block}
+    .pay-method-sub{font-size:11px;color:var(--muted);display:block;margin-top:1px}
+    .pay-radio{
+      width:18px;height:18px;border-radius:50%;border:2px solid #59748e;
+      display:grid;place-items:center;flex:none;
+    }
+    .pay-method.selected .pay-radio{border-color:var(--cyan)}
+    .pay-method.selected .pay-radio:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+
+    /* Форма банковской карты */
+    .card-preview{
+      padding:16px 18px;border-radius:14px;margin-bottom:16px;
+      background:linear-gradient(135deg,#1d4ed8 0%,#0f294a 55%,#0a192f 100%);
+      border:1px solid rgba(125,211,252,.35);
+      box-shadow:0 10px 25px rgba(13,38,76,.6);
+    }
+    .card-preview-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#bae6fd;margin-bottom:16px}
+    .card-preview-num{font-size:18px;font-weight:700;letter-spacing:2px;font-variant-numeric:tabular-nums;color:#fff;margin-bottom:14px}
+    .card-preview-bottom{display:flex;justify-content:space-between;font-size:11px;color:#cbd5e1;text-transform:uppercase}
+
+    .card-form{display:grid;gap:12px}
+    .form-group{display:grid;gap:5px}
+    .form-group label{font-size:11px;font-weight:600;color:#b8cde0}
+    .form-group input{
+      width:100%;padding:11px 12px;border-radius:9px;
+      border:1px solid rgba(185,214,238,.22);background:#081322;
+      color:#fff;font:500 13.5px inherit;outline:none;
+      transition:border-color .15s ease,box-shadow .15s ease;
+    }
+    .form-group input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(55,214,232,.2)}
+    .form-group input.invalid{border-color:var(--coral)}
+    .form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .form-error{color:var(--coral);font-size:11px;min-height:15px}
+    .secure-note{
+      display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);
+      margin-top:4px;
+    }
+
+    .checkout-actions{display:flex;gap:10px;margin-top:18px}
+    .btn-ghost{
+      padding:12px 16px;border-radius:10px;border:1px solid var(--line);
+      background:#0e2036;color:#cde0f0;font:600 12.5px inherit;cursor:pointer;
+    }
+    .btn-ghost:hover{background:#16304f}
+    .btn-pay-primary{
+      flex:1;padding:13px 18px;border:0;border-radius:10px;
+      background:linear-gradient(135deg,#2563eb 0%,#0ea5e9 100%);
+      color:#fff;font:700 13.5px inherit;cursor:pointer;
+      box-shadow:0 8px 24px rgba(37,99,235,.45);
+    }
+    .btn-pay-primary:hover{filter:brightness(1.08)}
+    .btn-pay-primary:disabled{opacity:.65;cursor:wait}
+
+    /* Успешная оплата */
+    .success-box{text-align:center;padding:12px 6px}
+    .success-icon{
+      width:62px;height:62px;border-radius:50%;margin:0 auto 14px;
+      background:rgba(164,232,117,.16);border:2px solid var(--lime);
+      color:var(--lime);display:grid;place-items:center;font-size:28px;font-weight:800;
+      box-shadow:0 0 30px rgba(164,232,117,.3);
+    }
+    .success-box h4{margin:0 0 6px;font-size:20px;color:#fff}
+    .success-box p{margin:0 0 18px;font-size:12.5px;color:var(--muted);line-height:1.5}
+    .receipt-card{
+      text-align:left;padding:14px 16px;border-radius:12px;background:#081322;
+      border:1px solid var(--line);display:grid;gap:8px;font-size:12px;margin-bottom:20px;
+    }
+    .receipt-row{display:flex;justify-content:space-between;gap:10px}
+    .receipt-row span{color:var(--muted)}
+    .receipt-row strong{color:#eaf6ff}
+
+    @media(max-width:960px){
+      .plans-grid,.unified-perks{grid-template-columns:1fr}
+      .trial-action{width:100%;align-items:stretch}
+    }
+    @media(max-width:760px){
+      .bottom-grid{grid-template-columns:1fr}.topbar{display:grid}.top-actions{justify-content:stretch;flex-wrap:wrap}.global-search{flex:1 1 100%;width:100%}.assistant-launch{right:12px;bottom:12px}.assistant-panel{right:12px;bottom:70px}.compare-controls{grid-template-columns:1fr 1fr}.compare-controls button{grid-column:1/-1}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark"></span><span>Qala Twin</span></div>
+      <div>
+        <div class="nav-label">Платформа</div>
+        <nav>
+          <button class="nav-item active" data-target="mapWrap"><b class="nav-icon">⌘</b><span>Карта города</span></button>
+          <button class="nav-item" data-target="layersPanel"><b class="nav-icon">◫</b><span>Инфраструктура</span></button>
+          <button class="nav-item" data-target="scenarioPanel"><b class="nav-icon">▦</b><span>Симуляция</span></button>
+          <button class="nav-item" data-target="trafficPanel"><b class="nav-icon">⇄</b><span>Транспорт</span></button>
+          <button class="nav-item" data-target="analyticsPanel"><b class="nav-icon">◌</b><span>Аналитика</span></button>
+          <button class="nav-item" data-target="comparisonPanel"><b class="nav-icon">◫</b><span>Сценарии</span></button>
+          <button class="nav-item" data-target="assistant"><b class="nav-icon">✦</b><span>AI‑ассистент</span></button>
+          <button class="nav-item" data-target="report"><b class="nav-icon">▤</b><span>Отчёты</span></button>
+        </nav>
+      </div>
+      <div>
+        <div class="nav-label">Управление</div>
+        <nav>
+          <button class="nav-item" id="navSettings"><b class="nav-icon">⚙</b><span>Настройки</span></button>
+        </nav>
+        <button class="upgrade-pill-btn" id="sidebarUpgradeBtn" type="button">
+          <span class="spark">✦</span><span>Сменить план</span>
+        </button>
+      </div>
+      <div class="plan-badge-card" id="sidebarPlanCard">
+        <div class="plan-top">
+          <span class="plan-badge-tag" id="sidebarPlanTag">Базовый план</span>
+        </div>
+        <div class="plan-badge-desc" id="sidebarPlanDesc">Оформите подписку для полного доступа к 3D-аналитике и AI</div>
+      </div>
+      <div class="location-card"><strong>Алматы · Бостандыкский</strong><span><i class="pulse"></i>карта OpenStreetMap подключена</span></div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">CITY TWIN · OPEN MAP DATA</div>
+          <h1>Бостандыкский район</h1>
+          <div class="subtitle">Алматы · цифровая модель города и сценарии развития</div>
+        </div>
+        <div class="top-actions">
+          <div class="global-search">
+            <div class="search-input-wrap"><span>⌕</span><input id="mapSearch" type="search" autocomplete="off" placeholder="Адрес или объект в Алматы"><button id="searchButton" type="button">Найти</button></div>
+            <div class="search-results" id="searchResults" hidden></div>
+          </div>
+          <button class="upgrade-pill-btn" id="topbarUpgradeBtn" type="button" title="Управление подпиской Qala Twin">
+            <span class="spark">✦</span><span id="topbarPlanLabel">Сменить план</span>
+          </button>
+          <span class="date-pill">Проект · <b id="activeYear">2030</b></span>
+          <button class="button" id="report">Отчёт PDF</button>
+          <button class="button secondary" id="reportCsv" type="button">CSV</button>
+        </div>
+      </header>
+
+      <section class="metrics">
+        <div class="metric" style="--accent:var(--cyan)"><div class="metric-label">Площадь района</div><div class="metric-value" id="districtArea">—</div><div class="metric-foot">по административной границе OSM</div></div>
+        <div class="metric" style="--accent:var(--amber)"><div class="metric-label">Здания в кадре</div><div class="metric-value" id="buildingStatus">ЗАГРУЗКА</div><div class="metric-foot warn">видимые контуры OSM · высота есть не у всех</div></div>
+        <div class="metric" style="--accent:var(--lime)"><div class="metric-label">Кампус КазНУ</div><div class="metric-value" id="campusArea">—</div><div class="metric-foot">территория университета из OSM</div></div>
+        <div class="metric" style="--accent:var(--violet)"><div class="metric-label">Группы объектов</div><div class="metric-value" id="siteStatus">0</div><div class="metric-foot">все типы зданий и инфраструктуры</div></div>
+      </section>
+
+      <section class="studio">
+        <section class="panel map-panel">
+          <div class="panel-header">
+            <div>
+              <div class="eyebrow">Open map data</div>
+              <div class="panel-title">Бостандыкский район · реальные улицы и 3D здания</div>
+              <div class="panel-note">OpenStreetMap · контур района и территория кампуса КазНУ</div>
+            </div>
+            <div class="district-meta"><strong>Бостандыкский район</strong><br>кампус КазНУ выделен на карте</div>
+          </div>
+          <div class="map-wrap" id="mapWrap">
+            <div id="city" role="application" aria-label="Интерактивная карта Бостандыкского района Алматы"></div>
+            <div class="map-top"><span class="map-chip"><b>БОСТАНДЫКСКИЙ</b> · OpenStreetMap</span><span class="data-status">OSM DATA</span></div>
+            <div class="map-context" id="mapContext">Выберите объект на карте или поставьте новый в сценарии</div>
+            <div class="map-tools"><button id="fitDistrict" type="button">Весь район</button><button id="showCampus" type="button">КазНУ</button><button id="rotateLeft" type="button" aria-label="Повернуть карту влево">↶</button><button id="resetView" type="button">Сбросить вид</button><button id="rotateRight" type="button" aria-label="Повернуть карту вправо">↷</button></div>
+            <div class="map-hint">ЛКМ — выбрать объект · ПКМ — наклон и поворот · колесо — масштаб</div>
+            <div class="project-tag" id="projectTag">Сценарий пуст</div>
+          </div>
+        </section>
+
+        <aside class="right-col">
+          <section class="panel scenario" id="scenarioPanel">
+            <h2 class="section-title">Конструктор сценария</h2>
+            <p class="section-description">Выберите тип и параметры объекта, настройте поворот и укажите точку установки на карте.</p>
+            <div class="designer">
+              <label for="objectType">Тип объекта</label>
+              <select id="objectType">
+                <option value="residential">Жилой комплекс</option>
+                <option value="school">Школа</option>
+                <option value="kindergarten">Детский сад</option>
+                <option value="university">Корпус университета</option>
+                <option value="clinic">Поликлиника</option>
+                <option value="office">Офис / деловой центр</option>
+                <option value="parking">Паркинг</option>
+                <option value="park">Парк / сквер</option>
+                <option value="brt">Остановка BRT</option>
+                <option value="road">Новая дорога</option>
+              </select>
+              <label for="objectName">Название</label>
+              <input id="objectName" type="text" maxlength="48" value="Жилой комплекс">
+              <div class="field"><div class="field-head"><span id="countLabel">Корпусов в комплексе</span><output id="buildingsOut">4 шт.</output></div><input id="buildings" type="range" min="1" max="12" value="4"></div>
+              <div class="field" id="floorField"><div class="field-head"><span>Этажность</span><output id="floorsOut">16 этажей</output></div><input id="floors" type="range" min="1" max="40" value="16"></div>
+              <div class="field"><div class="field-head"><span>Поворот</span><output id="rotationOut">0°</output></div><input id="objectRotation" type="range" min="0" max="180" step="15" value="0"></div>
+              <div class="development-fields size-fields" id="footprintFields"><label>Размер по оси, м<input id="objectWidth" type="number" min="4" max="500" step="2" value="34"></label><label>Ширина, м<input id="objectDepth" type="number" min="4" max="500" step="2" value="28"></label></div>
+              <div id="developmentFields" class="development-fields"><label>Квартиры<input id="unitCount" type="number" min="0" max="20000" step="10" value="1200"></label><label>Жители<input id="residentCount" type="number" min="0" max="60000" step="25" value="3000"></label><label>Парковочные места<input id="parkingCount" type="number" min="0" max="20000" step="10" value="600"></label></div>
+              <label for="buildYear">Год ввода</label>
+              <input id="buildYear" class="year-input" type="number" min="2026" max="2050" value="2030">
+              <div class="designer-help" id="typeHelp">Жилой комплекс можно повернуть и сравнить с другими вариантами.</div>
+              <div class="field"><div class="field-head"><span>Мобильность проекта</span></div><div class="choice-row" id="transport"><button class="active" data-mode="car">Авто</button><button data-mode="mixed">Смешанный</button><button data-mode="transit">ОТ + пешком</button></div></div>
+              <button class="button" id="placeObject" type="button">Выбрать точку на карте</button>
+              <div class="scenario-list" id="scenarioList"><div class="scenario-empty">Сценарий пока пуст. Добавьте первый объект, чтобы увидеть его на 3D-карте и в аналитике.</div></div>
+              <div class="scenario-total"><span>Этажная площадь проекта</span><strong id="floorAreaTotal">0 м²</strong></div>
+              <div class="variant-save"><input id="variantName" type="text" maxlength="40" placeholder="Название версии для сравнения"><button id="saveVariant" type="button">Сохранить вариант</button></div>
+              <div class="scenario-footer"><span class="scenario-status" id="builderStatus"><b>●</b> готов к размещению</span></div>
+            </div>
+          </section>
+
+          <section class="panel impact" id="analyticsPanel">
+            <div class="impact-head"><div><h2 class="section-title">Аналитика сценария</h2><div class="panel-note">расчёт по объектам, размещённым на карте</div></div><span class="risk" id="risk">демо-оценка</span></div>
+            <div class="impact-list">
+              <div class="impact-row"><label>Жители в проекте</label><b id="residentsOut">—</b><div class="track"><div class="fill" id="populationFill" style="--fill:var(--violet)"></div></div></div>
+              <div class="impact-row"><label>Автопоездки в сутки</label><b id="trips">—</b><div class="track"><div class="fill" id="tripsFill" style="--fill:var(--amber)"></div></div></div>
+              <div class="impact-row"><label>Поездки на общественном транспорте</label><b id="transitDemand">—</b><div class="track"><div class="fill" id="transitFill" style="--fill:var(--cyan)"></div></div></div>
+              <div class="impact-row"><label>Парковки: нужно / проект</label><b id="parking">—</b><div class="track"><div class="fill" id="parkingFill" style="--fill:var(--coral)"></div></div></div>
+              <div class="impact-row"><label>Школьники / новые места</label><b id="schoolLoad">—</b><div class="track"><div class="fill" id="schoolFill" style="--fill:var(--cyan)"></div></div></div>
+              <div class="impact-row"><label>Дошкольники / новые места</label><b id="kindergartenLoad">—</b><div class="track"><div class="fill" id="kindergartenFill" style="--fill:#d2789d"></div></div></div>
+              <div class="impact-row"><label>Площадь парков</label><b id="green">—</b><div class="track"><div class="fill" id="greenFill" style="--fill:var(--lime)"></div></div></div>
+            </div>
+            <div class="recommendation"><b>Как читать оценку</b><span id="recommendation">Это ориентировочные показатели для сравнения вариантов, а не официальный прогноз. Добавляйте объекты в сценарий — расчёт обновится автоматически.</span></div>
+          </section>
+
+          <section class="panel layers-panel" id="layersPanel">
+            <div class="impact-head"><div><h2 class="section-title">Слои города</h2><div class="panel-note">включайте нужные объекты на карте</div></div><span class="data-status">OSM</span></div>
+            <div class="layer-grid">
+              <button class="layer-toggle active" data-layer="buildings"><i style="--dot:#cfb7ff"></i>Здания</button>
+              <button class="layer-toggle active" data-layer="roads"><i style="--dot:#e2a33f"></i>Дороги</button>
+              <button class="layer-toggle" data-layer="density"><i style="--dot:#eb7562"></i>Плотность</button>
+              <button class="layer-toggle active" data-layer="education"><i style="--dot:#4f9dd5"></i>Школы и вузы</button>
+              <button class="layer-toggle active" data-layer="health"><i style="--dot:#dc747b"></i>Медицина</button>
+              <button class="layer-toggle active" data-layer="parking"><i style="--dot:#76889a"></i>Парковки</button>
+              <button class="layer-toggle active" data-layer="transit"><i style="--dot:#39c5bd"></i>Остановки</button>
+              <button class="layer-toggle active" data-layer="parks"><i style="--dot:#62b772"></i>Зелёные зоны</button>
+              <button class="layer-toggle active" data-layer="campus"><i style="--dot:#278f83"></i>КазНУ</button>
+              <button class="layer-toggle active" data-layer="district"><i style="--dot:#51d8e5"></i>Граница</button>
+              <button class="layer-toggle unavailable" type="button" title="Нужны данные коммунальных служб" disabled><i style="--dot:#f3bd59"></i>Инженерные сети</button>
+            </div>
+            <div class="panel-note layer-note">Плотность рассчитывается по зданиям в загруженной области. Сети не входят в открытые данные OSM.</div>
+          </section>
+
+          <section class="panel city-object-card" id="objectPanel">
+            <h2 class="section-title">Карточка объекта</h2>
+            <div class="object-empty" id="objectEmpty">Нажмите на здание, школу или другую точку на карте.</div>
+            <div id="objectDetails" hidden>
+              <div class="object-primary" id="objectTitle">—</div>
+              <div class="object-type" id="objectTypeName">—</div>
+              <div class="object-facts">
+                <div class="object-fact"><span>Этажность</span><strong id="objectFloors">—</strong></div>
+                <div class="object-fact"><span>Площадь контура</span><strong id="objectArea">—</strong></div>
+                <div class="object-fact"><span>Оценка жителей</span><strong id="objectResidents">—</strong></div>
+                <div class="object-fact"><span>Парковки</span><strong id="objectParking">—</strong></div>
+                <div class="object-fact"><span>Ближайшая школа</span><strong id="nearestSchool">—</strong></div>
+                <div class="object-fact"><span>Остановка</span><strong id="nearestTransit">—</strong></div>
+              </div>
+              <div class="object-approx" id="objectCoords">Характеристики указаны в OSM или оценены по геометрии.</div>
+            </div>
+          </section>
+        </aside>
+      </section>
+
+      <section class="bottom-grid">
+        <section class="panel bottom-panel"><div class="chart-header"><div><div class="panel-title">Сценарная нагрузка</div><div class="panel-note">расчётная нагрузка по годам ввода объектов</div></div><span class="chart-legend"><i></i>оценка проекта</span></div><div class="demand-chart" id="demandChart"></div></section>
+        <section class="panel bottom-panel" id="trafficPanel"><div class="panel-title">Транспортный сценарий</div><div class="panel-note">демонстрационная оценка часового пика, без данных дорожных датчиков</div><div class="traffic-summary"><div><span>Автопоездки в час пик</span><strong id="peakFlow">—</strong></div><div><span>Новые участки дорог</span><strong id="roadLength">0 км</strong></div></div><label class="range-label">Доля поездок в час пик <output id="peakShareOut">12%</output><input id="peakHourShare" type="range" min="4" max="25" value="12"></label><div class="object-approx">Для реального прогноза нужно подключить потоки по улицам, направлениям и времени суток.</div></section>
+        <section class="panel bottom-panel" id="comparisonPanel"><div class="chart-header"><div><div class="panel-title">Сравнение сценариев</div><div class="panel-note">сохранённые варианты и текущий проект</div></div><span class="risk">условные оценки</span></div><div class="compare-controls"><select id="compareA" aria-label="Первый сценарий"><option value="current">Текущий проект</option></select><select id="compareB" aria-label="Второй сценарий"><option value="">Выберите вариант</option></select><button id="compareButton" type="button">Сравнить</button></div><div id="comparisonResult" class="compare-empty">Создайте вариант в конструкторе, чтобы сравнить несколько решений.</div></section>
+        <section class="panel bottom-panel"><div class="panel-title">Данные городской модели</div><div class="panel-note">источник и ограничения показателей</div><table class="table"><thead><tr><th>Набор данных</th><th>Состояние</th></tr></thead><tbody><tr><td>Граница, дороги, контуры зданий</td><td style="color:var(--lime)">OpenStreetMap</td></tr><tr><td>Школы, медицина, остановки</td><td style="color:var(--lime)">OSM · если размечено</td></tr><tr><td>Потоки авто и транспорта</td><td style="color:var(--amber)">нужны замеры</td></tr><tr><td>Население и вместимость</td><td style="color:var(--amber)">демо-коэффициенты</td></tr></tbody></table></section>
+      </section>
+    </main>
+  </div>
+
+  <!-- AI Ассистент -->
+  <button class="assistant-launch" id="assistantLaunch" type="button">✦ AI‑ассистент</button>
+  <aside class="assistant-panel" id="assistant" hidden>
+    <div class="assistant-head"><div><strong>AI City Assistant</strong><small>демо-анализ текущего сценария</small></div><button class="assistant-close" id="assistantClose" type="button" aria-label="Закрыть">×</button></div>
+    <div class="assistant-messages" id="assistantMessages"><div class="assistant-message">Спросите о поездках, парковках, школьных местах или добавленных объектах.</div></div>
+    <form class="assistant-form" id="assistantForm"><input id="assistantInput" type="text" placeholder="Например: хватит ли школ?" autocomplete="off"><button type="submit">Спросить</button></form>
+  </aside>
+
+  <!-- =========================================================
+       ВКЛАДКА / ЭКРАН «СМЕНИТЬ ПЛАН» (ТАРИФЫ QALA TWIN)
+       ========================================================= -->
+  <section class="pricing-overlay" id="pricingOverlay" hidden aria-modal="true" role="dialog" aria-labelledby="pricingHeading">
+    <div class="pricing-container">
+      <div class="pricing-topbar">
+        <div class="brand" style="padding:0"><span class="brand-mark"></span><span>Qala Twin · Подписка</span></div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span class="plan-badge-tag" id="modalCurrentPlanBadge">Текущий: Базовый</span>
+          <button class="pricing-back-btn" id="closePricingBtn" type="button">← Вернуться к карте</button>
+        </div>
+      </div>
+
+      <div class="pricing-hero">
+        <div class="pricing-eyebrow">✦ Расширенный доступ без ограничений</div>
+        <h2 id="pricingHeading">Перейдите, чтобы получить расширенный доступ к Qala Twin</h2>
+        <p>Единый полный пакет инструментов для градостроительного моделирования, 3D-симуляций и транспортной аналитики. Выберите удобный срок действия — все функции открываются сразу после оплаты.</p>
+      </div>
+
+      <!-- Единый набор преимуществ (без градации уровней) -->
+      <div class="unified-perks">
+        <div class="perk-chip"><i>✓</i><span>Безлимитное размещение 3D-объектов и дорог</span></div>
+        <div class="perk-chip"><i>✓</i><span>Неограниченное сохранение и сравнение сценариев</span></div>
+        <div class="perk-chip"><i>✓</i><span>Полный AI-ассистент по городской аналитике</span></div>
+        <div class="perk-chip"><i>✓</i><span>Экспорт презентационных отчётов в PDF и CSV</span></div>
+        <div class="perk-chip"><i>✓</i><span>Расчёт нагрузки на школы, детсады и парковки</span></div>
+        <div class="perk-chip"><i>✓</i><span>Приоритетная обработка геоданных OpenStreetMap</span></div>
+      </div>
+
+      <!-- 3 карточки: За день, За месяц, За год -->
+      <div class="plans-grid">
+        <!-- 1. За день -->
+        <article class="plan-card">
+          <div>
+            <div class="plan-period-label">Краткосрочный доступ</div>
+            <h3 class="plan-title">На 1 день</h3>
+            <p class="plan-subtitle">Полный расширенный доступ к платформе Qala Twin на 24 часа для презентаций и быстрых расчётов.</p>
+            <div class="plan-price-row">
+              <span class="plan-price">999</span>
+              <span class="plan-currency">₸</span>
+              <span class="plan-per">/ день</span>
+            </div>
+            <div class="plan-billing-note">Разовый платёж · без автопродления</div>
+            <ul class="plan-features">
+              <li><span class="check">✦</span><span>Все инструменты Qala Twin на 24 часа</span></li>
+              <li><span class="check">✦</span><span>Экспорт отчётов PDF и CSV без водяных знаков</span></li>
+              <li><span class="check">✦</span><span>3D-моделирование застройки Бостандыкского района</span></li>
+              <li><span class="check">✦</span><span>Полный доступ к AI City Assistant</span></li>
+            </ul>
+          </div>
+          <button class="subscribe-cta-btn" type="button" data-plan="day">Оформить подписку</button>
+        </article>
+
+        <!-- 2. За месяц -->
+        <article class="plan-card featured">
+          <span class="plan-ribbon">Выбор пользователей</span>
+          <div>
+            <div class="plan-period-label">Оптимальный формат</div>
+            <h3 class="plan-title">На 1 месяц</h3>
+            <p class="plan-subtitle">Полный расширенный доступ на 30 дней для регулярной работы над проектами и сценариями.</p>
+            <div class="plan-price-row">
+              <span class="plan-price">24 999</span>
+              <span class="plan-currency">₸</span>
+              <span class="plan-per">/ месяц</span>
+            </div>
+            <div class="plan-billing-note">≈ 833 ₸ в день · отмена в любой момент</div>
+            <ul class="plan-features">
+              <li><span class="check">✦</span><span>Все инструменты Qala Twin на 30 дней</span></li>
+              <li><span class="check">✦</span><span>Безлимитное сохранение и сравнение версий</span></li>
+              <li><span class="check">✦</span><span>Экспорт отчётов PDF и CSV без ограничений</span></li>
+              <li><span class="check">✦</span><span>Полный доступ к AI City Assistant</span></li>
+            </ul>
+          </div>
+          <button class="subscribe-cta-btn" type="button" data-plan="month">Оформить подписку</button>
+        </article>
+
+        <!-- 3. За год -->
+        <article class="plan-card">
+          <span class="plan-ribbon save">Выгода 20%</span>
+          <div>
+            <div class="plan-period-label">Максимальная выгода</div>
+            <h3 class="plan-title">На 1 год</h3>
+            <p class="plan-subtitle">Полный расширенный доступ на 365 дней для девелоперов, урбанистов и проектных команд.</p>
+            <div class="plan-price-row">
+              <span class="plan-price">239 999</span>
+              <span class="plan-currency">₸</span>
+              <span class="plan-per">/ год</span>
+            </div>
+            <div class="plan-billing-note">Экономия 59 989 ₸ в год (≈ 19 999 ₸/мес)</div>
+            <ul class="plan-features">
+              <li><span class="check">✦</span><span>Все инструменты Qala Twin на 365 дней</span></li>
+              <li><span class="check">✦</span><span>Все обновления городских слоёв и аналитики</span></li>
+              <li><span class="check">✦</span><span>Экспорт отчётов PDF и CSV без ограничений</span></li>
+              <li><span class="check">✦</span><span>Полный доступ к AI City Assistant</span></li>
+            </ul>
+          </div>
+          <button class="subscribe-cta-btn" type="button" data-plan="year">Оформить подписку</button>
+        </article>
+      </div>
+
+      <!-- Пробная подписка за 7 дней в самом низу -->
+      <div class="trial-banner">
+        <div class="trial-info">
+          <span class="trial-badge">✦ Пробный период · 7 дней</span>
+          <h3>Пробная подписка на 7 дней — протестируйте Qala Twin бесплатно</h3>
+          <p>Получите полный расширенный доступ ко всем функциям Qala Twin на 7 дней за 0 ₸. Вы сможете проверить 3D-конструктор сценариев, транспортную аналитику и экспорт отчётов перед оплатой.</p>
+        </div>
+        <div class="trial-action">
+          <div class="trial-price">0 ₸ <small>/ первые 7 дней</small></div>
+          <button class="trial-cta-btn" type="button" data-plan="trial">Оформить подписку</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       МОДАЛЬНОЕ ОКНО ОПЛАТЫ (ВЫБОР СПОСОБА -> ДАННЫЕ КАРТЫ -> УСПЕХ)
+       ========================================================= -->
+  <div class="checkout-backdrop" id="checkoutBackdrop" hidden>
+    <div class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div class="checkout-header">
+        <div>
+          <h3 id="checkoutTitle">Оформление подписки</h3>
+          <span id="checkoutSubtitle">Qala Twin · Расширенный доступ</span>
+        </div>
+        <button class="checkout-close" id="checkoutCloseBtn" type="button" aria-label="Закрыть окно оплаты">×</button>
+      </div>
+
+      <div class="checkout-steps">
+        <div class="step-pill active" id="stepPill1"><span class="step-num">1</span><span>Способ оплаты</span></div>
+        <div class="step-pill" id="stepPill2"><span class="step-num">2</span><span>Данные карты</span></div>
+        <div class="step-pill" id="stepPill3"><span class="step-num">3</span><span>Готово</span></div>
+      </div>
+
+      <div class="checkout-body">
+        <!-- Сводка заказа -->
+        <div class="order-summary-box" id="orderSummaryBox">
+          <div>
+            <strong id="summaryPlanName">Расширенный доступ · На 1 месяц</strong>
+            <small id="summaryPlanDesc">Полный доступ ко всем инструментам Qala Twin</small>
+          </div>
+          <div class="order-summary-price" id="summaryPlanPrice">24 999 ₸</div>
+        </div>
+
+        <!-- ШАГ 1: Выбор способа оплаты -->
+        <div id="checkoutStep1">
+          <div class="pay-methods" id="payMethodsList">
+            <button class="pay-method selected" type="button" data-method="card">
+              <span class="pay-method-left">
+                <span class="pay-icon">CARD</span>
+                <span>
+                  <span class="pay-method-title">Банковская карта</span>
+                  <span class="pay-method-sub">Visa, Mastercard, МИР · Любой банк РК</span>
+                </span>
+              </span>
+              <span class="pay-radio"></span>
+            </button>
+
+            <button class="pay-method" type="button" data-method="kaspi">
+              <span class="pay-method-left">
+                <span class="pay-icon kaspi">Kaspi</span>
+                <span>
+                  <span class="pay-method-title">Kaspi Gold / Kaspi Pay</span>
+                  <span class="pay-method-sub">Оплата картой Kaspi или мгновенное подтверждение</span>
+                </span>
+              </span>
+              <span class="pay-radio"></span>
+            </button>
+
+            <button class="pay-method" type="button" data-method="apple_google">
+              <span class="pay-method-left">
+                <span class="pay-icon wallet">PAY</span>
+                <span>
+                  <span class="pay-method-title">Apple Pay / Google Pay</span>
+                  <span class="pay-method-sub">Быстрая оплата привязанной картой</span>
+                </span>
+              </span>
+              <span class="pay-radio"></span>
+            </button>
+          </div>
+
+          <div class="checkout-actions">
+            <button class="btn-ghost" type="button" id="cancelStep1Btn">Отмена</button>
+            <button class="btn-pay-primary" type="button" id="toStep2Btn">Продолжить →</button>
+          </div>
+        </div>
+
+        <!-- ШАГ 2: Ввод номера карты, 3-значного кода (CVV), срока и имени -->
+        <form id="checkoutStep2" class="card-form" hidden novalidate>
+          <div class="card-preview">
+            <div class="card-preview-top">
+              <span id="previewMethodLabel">БАНКОВСКАЯ КАРТА</span>
+              <span id="previewNetworkLabel">VISA / MC</span>
+            </div>
+            <div class="card-preview-num" id="previewCardNumber">•••• •••• •••• ••••</div>
+            <div class="card-preview-bottom">
+              <span id="previewCardHolder">CARDHOLDER NAME</span>
+              <span id="previewCardExpiry">MM/YY</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cardNumberInput">Номер карты</label>
+            <input id="cardNumberInput" type="text" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" autocomplete="cc-number" required>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="cardExpiryInput">Срок действия</label>
+              <input id="cardExpiryInput" type="text" inputmode="numeric" maxlength="5" placeholder="ММ/ГГ" autocomplete="cc-exp" required>
+            </div>
+            <div class="form-group">
+              <label for="cardCvvInput">Код безопасности (3 цифры)</label>
+              <input id="cardCvvInput" type="password" inputmode="numeric" maxlength="3" placeholder="•••" autocomplete="cc-csc" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cardHolderInput">Имя и фамилия владельца (как на карте)</label>
+            <input id="cardHolderInput" type="text" maxlength="40" placeholder="ALISHER ASKAROV" autocomplete="cc-name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="receiptEmailInput">Email для электронного чека (необязательно)</label>
+            <input id="receiptEmailInput" type="email" maxlength="60" placeholder="user@qalatwin.kz" autocomplete="email">
+          </div>
+
+          <div class="form-error" id="cardFormError" role="alert"></div>
+          <div class="secure-note">🔒 Защищённое соединение TLS · Данные карты шифруются</div>
+
+          <div class="checkout-actions">
+            <button class="btn-ghost" type="button" id="backToStep1Btn">← Назад</button>
+            <button class="btn-pay-primary" type="submit" id="submitPaymentBtn">Оплатить 24 999 ₸</button>
+          </div>
+        </form>
+
+        <!-- ШАГ 3: Успешная оплата и активация подписки -->
+        <div id="checkoutStep3" class="success-box" hidden>
+          <div class="success-icon">✓</div>
+          <h4>Подписка успешно оформлена!</h4>
+          <p>Расширенный доступ к Qala Twin активирован. Все функции платформы разблокированы.</p>
+          <div class="receipt-card">
+            <div class="receipt-row"><span>Тариф:</span><strong id="receiptPlan">—</strong></div>
+            <div class="receipt-row"><span>Списано:</span><strong id="receiptAmount">—</strong></div>
+            <div class="receipt-row"><span>Способ оплаты:</span><strong id="receiptMethod">—</strong></div>
+            <div class="receipt-row"><span>Действует до:</span><strong id="receiptValidUntil">—</strong></div>
+            <div class="receipt-row"><span>Номер чека:</span><strong id="receiptTxId">—</strong></div>
+          </div>
+          <button class="btn-pay-primary" type="button" id="finishCheckoutBtn" style="width:100%">Перейти в Qala Twin</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script type="module">
+    import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.18.0/dist/maplibre-gl.mjs';
+    const districtRing=[[76.8636415,43.1945059],[76.8667643,43.1859093],[76.8725637,43.1770162],[76.8719749,43.1764317],[76.8671753,43.1766214],[76.8661696,43.1762015],[76.8715268,43.1717362],[76.8796317,43.1665199],[76.8789378,43.1659205],[76.8798244,43.1645866],[76.884025,43.1602949],[76.8819687,43.1577443],[76.8833931,43.157263],[76.8842307,43.1561775],[76.8854438,43.1559835],[76.8914693,43.1510549],[76.8927789,43.1494825],[76.8932255,43.1467118],[76.8954477,43.1473395],[76.896033,43.146819],[76.8999753,43.1425016],[76.9018229,43.1384451],[76.8989827,43.1363844],[76.8975752,43.1329313],[76.9010512,43.1339251],[76.9030754,43.1330216],[76.9047757,43.1288093],[76.9023757,43.1286259],[76.8951548,43.1260948],[76.894748,43.1213913],[76.896594,43.1193749],[76.8988626,43.1136098],[76.8994205,43.1084581],[76.8988521,43.1020953],[76.9006974,43.0839472],[76.902194,43.082228],[76.9053525,43.0801478],[76.9090024,43.0797805],[76.9307989,43.0851442],[76.9455012,43.0842715],[76.9566014,43.0820632],[76.9623529,43.0778112],[76.9665803,43.0736767],[76.9676087,43.0692645],[76.966699,43.0650833],[76.9636389,43.0604595],[76.963719,43.0592343],[76.9620751,43.0573497],[76.9571707,43.0530159],[76.9472385,43.04803],[76.9432037,43.0488393],[76.94227,43.0468023],[76.9394871,43.0462531],[76.9367805,43.0443288],[76.9368855,43.0409043],[76.9415377,43.0387006],[76.9434791,43.0337707],[76.9448202,43.0337942],[76.9496133,43.0395352],[76.9578678,43.0434188],[76.963503,43.0468516],[76.966515,43.0496182],[76.9798923,43.0445928],[76.9842245,43.0435817],[76.9862149,43.0432991],[76.9888848,43.0444337],[76.9919709,43.0447809],[76.9931102,43.0455871],[76.994845,43.0494352],[76.9948559,43.0510459],[76.9935319,43.0522835],[76.9909436,43.0533243],[76.9918375,43.0561276],[76.9911311,43.0573971],[76.9890758,43.0589115],[76.988057,43.0591696],[76.9867942,43.0587222],[76.9874515,43.0627524],[76.9914058,43.0660898],[76.9918224,43.071437],[76.9894677,43.0750417],[76.9840413,43.0774681],[76.9799495,43.0830148],[76.9755465,43.0854188],[76.9728568,43.0859444],[76.9702082,43.0875512],[76.9666825,43.0877983],[76.9632132,43.089858],[76.9583242,43.0948298],[76.9558583,43.0952368],[76.9448637,43.1043819],[76.9381511,43.1037527],[76.9368728,43.1031634],[76.9328074,43.1034834],[76.9304503,43.1027518],[76.9276451,43.1033048],[76.9270247,43.1064693],[76.9257481,43.1057233],[76.9233542,43.1063809],[76.9201539,43.1088381],[76.918876,43.1106556],[76.9197352,43.1112558],[76.9176674,43.1162758],[76.9238608,43.1166114],[76.9311826,43.1153779],[76.9240168,43.116962],[76.9171817,43.1165059],[76.9144532,43.1191148],[76.9114244,43.1238517],[76.9112658,43.1257937],[76.9127943,43.1242875],[76.9164233,43.122215],[76.9473085,43.1274599],[76.9596239,43.1276682],[76.9533349,43.1381597],[76.9530069,43.1402587],[76.9503785,43.1444509],[76.9665676,43.1578759],[76.96712,43.1559459],[76.9679496,43.1554663],[76.9679572,43.1582913],[76.9686729,43.1590558],[76.9667075,43.1624157],[76.9670418,43.163454],[76.965403,43.1670646],[76.9653058,43.168801],[76.9634581,43.1707899],[76.9641867,43.1710131],[76.963561,43.1745049],[76.958367,43.1768808],[76.959499,43.1772196],[76.9585318,43.1792356],[76.9601572,43.1809938],[76.956164,43.1822607],[76.9547758,43.1840241],[76.9542875,43.183735],[76.9527,43.1872236],[76.9505788,43.1889795],[76.949998,43.1906616],[76.947158,43.1923689],[76.9429411,43.1975296],[76.9416378,43.1978701],[76.9390583,43.1999634],[76.934111,43.2014633],[76.9325909,43.2044643],[76.9316797,43.2042646],[76.9310243,43.207339],[76.9328972,43.2080986],[76.936543,43.2067798],[76.9409893,43.2061083],[76.9388179,43.2086504],[76.9347801,43.2102236],[76.9369475,43.2134155],[76.9295034,43.2152042],[76.9265194,43.2154305],[76.9252448,43.2149881],[76.9247587,43.2155994],[76.94333,43.2276436],[76.9502443,43.228069],[76.9483395,43.2424111],[76.8828674,43.2378812],[76.8779796,43.2369221],[76.8737759,43.2350978],[76.8708538,43.2331502],[76.8749207,43.2296083],[76.8780647,43.2282166],[76.8839,43.220193],[76.8850751,43.2164552],[76.8848151,43.2117306],[76.8827524,43.2112494],[76.8841185,43.2074001],[76.8667699,43.2040928],[76.8684855,43.2004632],[76.8710145,43.1975671],[76.8643532,43.1954017],[76.8636415,43.1945059]];
+    const campusRing=[[76.9177993,43.2264652],[76.9178562,43.2258704],[76.9194631,43.2235067],[76.9193136,43.2233917],[76.9189151,43.2236186],[76.9184668,43.2236125],[76.9181181,43.2231709],[76.9179936,43.2226144],[76.9187823,43.2214226],[76.9188523,43.2197482],[76.9192088,43.2189844],[76.9212833,43.2165488],[76.9214411,43.2159964],[76.9222623,43.2148468],[76.9225153,43.2148735],[76.9229558,43.2145081],[76.9261806,43.2167861],[76.9255877,43.2179144],[76.9255201,43.2187108],[76.9263818,43.2187158],[76.9264616,43.2185415],[76.9266888,43.2185856],[76.9279264,43.2198519],[76.9278453,43.2218917],[76.9272732,43.2222838],[76.92646,43.2232508],[76.9277634,43.223914],[76.9267016,43.2249495],[76.9249557,43.225971],[76.9244823,43.2266345],[76.9177993,43.2264652]];
+    const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+    const center=[76.9233182,43.2205670], districtBounds=[[76.8636415,43.0337707],[76.9948559,43.2424111]];
+    const districtFeature={type:'Feature',properties:{name:'Бостандық ауданы',source:'OpenStreetMap relation 3390291'},geometry:{type:'Polygon',coordinates:[districtRing]}};
+    const campusFeature={type:'Feature',properties:{name:'Казахский национальный университет имени Аль-Фараби',source:'OpenStreetMap way 360167896'},geometry:{type:'Polygon',coordinates:[campusRing]}};
+    const buildings=$('#buildings'), floors=$('#floors'), objectType=$('#objectType'), objectName=$('#objectName'), rotation=$('#objectRotation'), units=$('#unitCount'), residentsInput=$('#residentCount'), parkingInput=$('#parkingCount'), buildYear=$('#buildYear');
+    const numberFormat=n=>Math.round(n).toLocaleString('ru-RU');
+    const objectTypes={
+      residential:{label:'Жилой комплекс',countLabel:'Корпусов в комплексе',count:4,floors:16,minFloors:4,maxFloors:40,width:34,depth:28,gap:10,color:'#7955c5',help:'Группа жилых башен. Оценка жителей и поездок будет учтена в аналитике.'},
+      school:{label:'Школа',countLabel:'Школьных корпусов',count:1,floors:3,minFloors:1,maxFloors:5,width:72,depth:48,gap:14,color:'#ce862d',help:'Низкоэтажный учебный корпус. Вместимость школы попадёт в сравнение со спросом.'},
+      kindergarten:{label:'Детский сад',countLabel:'Корпусов детсада',count:1,floors:2,minFloors:1,maxFloors:3,width:58,depth:42,gap:14,color:'#d2789d',help:'Небольшой дошкольный корпус. Сопоставьте расчётный спрос с добавленной вместимостью.'},
+      university:{label:'Корпус университета',countLabel:'Корпусов университета',count:3,floors:6,minFloors:2,maxFloors:12,width:68,depth:42,gap:18,color:'#2582a1',help:'Кампусная группа корпусов. Можно менять число зданий и высоту.'},
+      clinic:{label:'Поликлиника',countLabel:'Корпусов поликлиники',count:1,floors:5,minFloors:2,maxFloors:12,width:48,depth:34,gap:12,color:'#c75f60',help:'Медицинский объект средней этажности с отдельным типом на карте.'},
+      office:{label:'Офис / деловой центр',countLabel:'Корпусов',count:1,floors:12,minFloors:3,maxFloors:40,width:48,depth:38,gap:12,color:'#447bc1',help:'Деловая застройка. Высотность влияет на площадь и условный спрос.'},
+      parking:{label:'Паркинг',countLabel:'Паркингов',count:1,floors:5,minFloors:1,maxFloors:12,width:62,depth:46,gap:14,color:'#64788a',help:'Многоуровневый паркинг добавит проектные места в балансе парковок.'},
+      park:{label:'Парк / сквер',countLabel:'Зелёных зон',count:1,floors:1,minFloors:1,maxFloors:1,width:95,depth:72,gap:20,color:'#4e9b59',noFloors:true,help:'Зелёная зона будет показана отдельной фигурой и добавлена в площадь парков.'},
+      brt:{label:'Остановка BRT',countLabel:'Остановок',count:1,floors:1,minFloors:1,maxFloors:1,width:40,depth:9,gap:18,color:'#16a5a0',noFloors:true,help:'Небольшой павильон остановки. Размещайте вдоль выбранной улицы.'},
+      road:{label:'Новая дорога',countLabel:'Участков дороги',count:1,floors:1,minFloors:1,maxFloors:1,width:180,depth:12,gap:28,color:'#e19a35',noFloors:true,isRoad:true,help:'Участок дороги длиной около 180 м. Настройте направление ползунком «Поворот».'}
+    };
+    const scenarioStorageKey='qalaTwinBostandykScenarioV1', versionsStorageKey='qalaTwinBostandykVersionsV1';
+    function normalizeScenario(saved){if(!Array.isArray(saved))return[];return saved.filter(item=>item&&objectTypes[item.kind]&&Number.isFinite(+item.lng)&&Number.isFinite(+item.lat)).map((item,index)=>{const spec=objectTypes[item.kind];return{id:String(item.id||'scenario-'+(index+1)),kind:item.kind,name:String(item.name||spec.label).slice(0,48),count:Math.max(1,Math.min(12,Math.round(+item.count||1))),floors:spec.noFloors?1:Math.max(spec.minFloors,Math.min(spec.maxFloors,Math.round(+item.floors||spec.floors))),rotation:Math.max(0,Math.min(180,+item.rotation||0)),width:Math.max(4,Math.min(500,+item.width||spec.width)),depth:Math.max(4,Math.min(500,+item.depth||spec.depth)),units:item.units==null?null:Math.max(0,+item.units||0),residents:item.residents==null?null:Math.max(0,+item.residents||0),parkingSpaces:item.parkingSpaces==null?null:Math.max(0,+item.parkingSpaces||0),buildYear:Math.max(2026,Math.min(2050,Math.round(+item.buildYear||2030))),lng:+item.lng,lat:+item.lat}})}
+    function loadScenario(){try{return normalizeScenario(JSON.parse(localStorage.getItem(scenarioStorageKey)||'[]'))}catch{return[]}}
+    function loadScenarioVersions(){try{const saved=JSON.parse(localStorage.getItem(versionsStorageKey)||'[]');return Array.isArray(saved)?saved.filter(v=>v&&Array.isArray(v.items)).map((v,i)=>({id:String(v.id||'version-'+i),name:String(v.name||'Вариант '+(i+1)).slice(0,40),items:normalizeScenario(v.items),mode:['car','mixed','transit'].includes(v.mode)?v.mode:'car'})):[]}catch{return[]}}
+    let scenarioObjects=loadScenario(), scenarioVersions=loadScenarioVersions(), nextObjectId=Math.max(0,...scenarioObjects.map(item=>Number(item.id.split('-').pop())||0))+1, mode='car', mapReady=false, placementArmed=false, editingId=null, movingId=null, densityActive=false;
+    const map=new maplibregl.Map({container:'city',style:'https://tiles.openfreemap.org/styles/liberty',center,zoom:15.25,pitch:40,bearing:-18,antialias:true,preserveDrawingBuffer:true,attributionControl:false,cooperativeGestures:true});
+    map.addControl(new maplibregl.NavigationControl({showCompass:true,showZoom:true,visualizePitch:true}),'top-right');
+    map.addControl(new maplibregl.AttributionControl({compact:true,customAttribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a> · <a href="https://openfreemap.org" target="_blank" rel="noreferrer">OpenFreeMap</a> · Search <a href="https://github.com/komoot/photon" target="_blank" rel="noreferrer">Photon</a>'}),'bottom-right');
+    function setText(id,value){const el=$(id);if(el)el.textContent=value}
+    const searchCache=new Map();let lastSearchAt=0;
+    function searchLabel(feature){const p=feature.properties||{},street=[p.housenumber,p.street].filter(Boolean).join(' ');return[p.name,street,p.district||p.city,p.state].filter((value,index,array)=>value&&array.indexOf(value)===index).join(', ')||'Найденное место'}
+    function selectSearchResult(feature){const coords=feature.geometry?.coordinates;if(!coords)return;const label=searchLabel(feature);map.getSource('search-result')?.setData({type:'FeatureCollection',features:[feature]});map.flyTo({center:coords,zoom:17,pitch:42,bearing:map.getBearing(),duration:900});$('#searchResults').hidden=true;$('#objectDetails').hidden=true;$('#objectEmpty').hidden=false;setText('#objectEmpty','Результат поиска · '+label);setText('#mapContext',label)}
+    async function searchMap(){const query=$('#mapSearch').value.trim();if(query.length<2){$('#searchResults').hidden=false;$('#searchResults').innerHTML='<div class="compare-empty">Введите название или адрес.</div>';return}const button=$('#searchButton'),root=$('#searchResults');button.disabled=true;button.textContent='…';root.hidden=false;root.innerHTML='<div class="compare-empty">Ищем в OpenStreetMap…</div>';try{let features=searchCache.get(query.toLocaleLowerCase('ru'));if(!features){const wait=Math.max(0,1000-(Date.now()-lastSearchAt));if(wait)await new Promise(resolve=>setTimeout(resolve,wait));lastSearchAt=Date.now();const params=new URLSearchParams({q:query,lang:'ru',limit:'6',lat:String(center[1]),lon:String(center[0]),zoom:'13'}),response=await fetch('https://photon.komoot.io/api/?'+params.toString());if(!response.ok)throw new Error('Photon '+response.status);const result=await response.json();features=result.features||[];searchCache.set(query.toLocaleLowerCase('ru'),features)}root.innerHTML='';if(!features.length){root.innerHTML='<div class="compare-empty">Ничего не найдено. Попробуйте указать улицу, номер дома или название объекта.</div>';return}for(const feature of features){const button=document.createElement('button');button.className='search-result';button.type='button';const name=document.createElement('strong'),detail=document.createElement('small');name.textContent=feature.properties?.name||'Объект карты';detail.textContent=searchLabel(feature);button.append(name,detail);button.addEventListener('click',()=>selectSearchResult(feature));root.append(button)}if(features.length===1)selectSearchResult(features[0])}catch(error){root.innerHTML='<div class="compare-empty">Поиск временно недоступен. Проверьте интернет или приблизьте карту вручную.</div>'}finally{button.disabled=false;button.textContent='Найти'}}
+    function polygonAreaKm2(ring){let lat=ring.reduce((n,p)=>n+p[1],0)/ring.length,cos=Math.cos(lat*Math.PI/180),area=0;for(let i=0;i<ring.length-1;i++){const x1=ring[i][0]*111.32*cos,y1=ring[i][1]*110.574,x2=ring[i+1][0]*111.32*cos,y2=ring[i+1][1]*110.574;area+=x1*y2-x2*y1}return Math.abs(area/2)}
+    setText('#districtArea',polygonAreaKm2(districtRing).toFixed(1).replace('.',',')+' км²');
+    setText('#campusArea',polygonAreaKm2(campusRing).toFixed(2).replace('.',',')+' км²');
+    function pointInRing(point,ring){const [x,y]=point;let inside=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1],cross=((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi);if(cross)inside=!inside}return inside}
+    function ringAreaM2(ring){if(!Array.isArray(ring)||ring.length<4)return 0;const lat=ring.reduce((sum,p)=>sum+(+p[1]||0),0)/ring.length,cos=Math.cos(lat*Math.PI/180),xy=ring.map(p=>[p[0]*111320*cos,p[1]*110540]);let area=0;for(let i=0,j=xy.length-1;i<xy.length;j=i++)area+=xy[j][0]*xy[i][1]-xy[i][0]*xy[j][1];return Math.abs(area/2)}
+    function geometryAreaM2(geometry){if(!geometry)return 0;if(geometry.type==='Polygon')return ringAreaM2(geometry.coordinates?.[0]);if(geometry.type==='MultiPolygon')return geometry.coordinates.reduce((sum,poly)=>sum+ringAreaM2(poly[0]),0);return 0}
+    function haversineKm(a,b){const rad=Math.PI/180,dLat=(b[1]-a[1])*rad,dLon=(b[0]-a[0])*rad,h=Math.sin(dLat/2)**2+Math.cos(a[1]*rad)*Math.cos(b[1]*rad)*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h))}
+    function nearestPoi(point,layerId,acceptedClasses){const size=map.getCanvas(),features=map.queryRenderedFeatures([[0,0],[size.width,size.height]],{layers:[layerId]}),near=features.filter(feature=>!acceptedClasses||acceptedClasses.includes(feature.properties?.class)).map(feature=>{const coordinates=feature.geometry?.coordinates;if(!coordinates||!Number.isFinite(coordinates[0])||!Number.isFinite(coordinates[1]))return null;return{feature,distance:haversineKm(point,coordinates)}}).filter(Boolean).sort((a,b)=>a.distance-b.distance)[0];if(!near)return'не найдено в загруженных данных';const name=near.feature.properties?.name||'объект OSM',distance=near.distance<1?Math.round(near.distance*1000)+' м':near.distance.toFixed(1).replace('.',',')+' км';return name+' · '+distance}
+    function showObjectCard(feature,point){const props=feature?.properties||{},kind=props.kind||props.class||props.subclass||props.building||'Здание',poi=feature?.geometry?.type==='Point',scenarioItem=props.id&&scenarioObjects.find(item=>item.id===props.id),height=Number.parseFloat(props.render_height||props.height||props['building:height']),levels=Number.parseFloat(props.levels||props['building:levels']),floorsCount=Number.isFinite(levels)?Math.round(levels):Number.isFinite(height)?Math.max(1,Math.round(height/3.2)):'—',area=scenarioItem?(scenarioItem.width||objectTypes[scenarioItem.kind].width)*(scenarioItem.depth||objectTypes[scenarioItem.kind].depth):geometryAreaM2(feature?.geometry),isHousing=/residential|apartments|house|жил/i.test(String(kind)+' '+String(props.name||'')),people=scenarioItem?.kind==='residential'?scenarioItem.residents:isHousing&&area&&floorsCount!=='—'?Math.round(area*floorsCount*.72/32):null,parking=scenarioItem?.kind==='residential'?scenarioItem.parkingSpaces:props.capacity||props.parking_spaces||'—',label=props.name||props['name:ru']||props.ref||(scenarioItem?.name)||'Объект OpenStreetMap',pointArray=[point.lng,point.lat];$('#objectEmpty').hidden=true;$('#objectDetails').hidden=false;setText('#objectTitle',label);setText('#objectTypeName',scenarioItem?'Проект · '+objectTypes[scenarioItem.kind].label:poi?'Точка инфраструктуры · '+String(kind):props.source?'Территория кампуса':'Здание · '+String(kind));setText('#objectFloors',floorsCount==='—'?'нет данных':floorsCount+' эт.');setText('#objectArea',area?numberFormat(area)+' м²':'нет данных');setText('#objectResidents',people===null?'нет данных':'≈ '+numberFormat(people));setText('#objectParking',parking==='—'?'нет данных':numberFormat(parking));setText('#nearestSchool',nearestPoi(pointArray,'poi-education',['school']));setText('#nearestTransit',nearestPoi(pointArray,'poi-transit'));setText('#objectCoords','Координаты '+point.lat.toFixed(5)+', '+point.lng.toFixed(5)+' · OSM-атрибуты могут быть неполными; оценки помечены как приблизительные.')}
+    function activeType(){return objectTypes[objectType.value]}
+    function updateTypeControls(){const spec=activeType();$('#countLabel').textContent=spec.countLabel;buildings.value=spec.count;floors.min=spec.minFloors;floors.max=spec.maxFloors;floors.value=spec.floors;$('#floorField').hidden=!!spec.noFloors;$('#developmentFields').hidden=objectType.value!=='residential';$('#buildingsOut').textContent=spec.count+' шт.';$('#floorsOut').textContent=spec.floors+' этажей';rotation.value=0;setText('#rotationOut','0°');$('#objectWidth').value=spec.width;$('#objectDepth').value=spec.depth;objectName.value=spec.label;if(objectType.value==='residential'){units.value=spec.count*300;residentsInput.value=spec.count*750;parkingInput.value=spec.count*150}$('#typeHelp').textContent=spec.help}
+    function scenario(objects=scenarioObjects,mobility=mode){let gfa=0,residents=0,schoolSeats=0,kindergartenSeats=0,parkingNeed=0,parkingSupply=0,greenM2=0,activity=0,objectCount=0,buildingCount=0,roadKm=0;for(const item of objects){const spec=objectTypes[item.kind],count=item.count,width=item.width||spec.width,depth=item.depth||spec.depth,area=width*depth*count,floorCount=spec.noFloors?1:item.floors,gross=spec.noFloors?0:area*floorCount;objectCount++;buildingCount+=count;gfa+=gross;if(item.kind==='residential'){const people=item.residents==null?gross*.72/32:+item.residents;residents+=people;activity+=people*1.7;parkingNeed+=(item.units==null?gross/120:+item.units)*.75;parkingSupply+=item.parkingSpaces==null?0:+item.parkingSpaces}else if(item.kind==='school'){const seats=gross*.07;schoolSeats+=seats;activity+=seats*1.35;parkingNeed+=gross/180}else if(item.kind==='kindergarten'){kindergartenSeats+=gross*.05;activity+=gross*.14;parkingNeed+=gross/180}else if(item.kind==='university'){const seats=gross*.055;activity+=seats*1.3;parkingNeed+=gross/150}else if(item.kind==='office'){activity+=gross*.06*1.8;parkingNeed+=gross/95}else if(item.kind==='clinic'){activity+=gross*.055*2;parkingNeed+=gross/105}else if(item.kind==='parking'){parkingSupply+=gross*.025}else if(item.kind==='park'){greenM2+=area}else if(item.kind==='brt'){}else if(item.kind==='road'){roadKm+=(item.width||spec.width)*count/1000}}
+      const modeShare=mobility==='car'?.72:mobility==='mixed'?.48:.3,transitShare=mobility==='car'?.12:mobility==='mixed'?.32:.52,trips=Math.round(activity*modeShare),transitTrips=Math.round(activity*transitShare),schoolDemand=Math.round(residents*.12),kindergartenDemand=Math.round(residents*.06),parkingNeedCount=Math.round(parkingNeed),parkingSupplyCount=Math.round(parkingSupply),schoolCapacity=Math.round(schoolSeats),kindergartenCapacity=Math.round(kindergartenSeats),green=greenM2/10000;return{gfa,objectCount,buildingCount,trips,transitTrips,parkingNeed:parkingNeedCount,parkingSupply:parkingSupplyCount,schoolDemand,schoolCapacity,kindergartenDemand,kindergartenCapacity,green,residents:Math.round(residents),roadKm}}
+    function drawDemand(s){const root=$('#demandChart');root.innerHTML='';const endYear=Math.max(2030,...scenarioObjects.map(item=>item.buildYear)),years=Array.from({length:5},(_,i)=>Math.round(2026+(endYear-2026)*i/4)),maxTrips=Math.max(1,s.trips);for(const year of years){const group=document.createElement('div');group.className='demand-group';group.dataset.year=year;const active=scenarioObjects.filter(item=>item.buildYear<=year),load=scenario(active).trips,height=load?Math.max(5,Math.min(96,load/maxTrips*96)):4,bar=document.createElement('span');bar.className='bar project';bar.style.height=height+'%';bar.title=year+': около '+numberFormat(load)+' автопоездок в сутки по добавленным объектам';group.append(bar);root.append(group)}}
+    function updateOutputs(){const s=scenario();let saved=false;try{localStorage.setItem(scenarioStorageKey,JSON.stringify(scenarioObjects));saved=true}catch{}renderScenarioList();setText('#floorAreaTotal',numberFormat(s.gfa)+' м²');setText('#siteStatus',numberFormat(s.objectCount));setText('#activeYear',scenarioObjects.length?Math.max(...scenarioObjects.map(item=>item.buildYear)):2030);setText('#residentsOut',s.objectCount?'≈ '+numberFormat(s.residents):'—');setText('#trips',s.objectCount?'≈ '+numberFormat(s.trips)+' / сутки':'—');setText('#transitDemand',s.objectCount?'≈ '+numberFormat(s.transitTrips)+' / сутки':'—');setText('#parking',s.objectCount?'≈ '+numberFormat(s.parkingNeed)+' / '+numberFormat(s.parkingSupply)+' мест':'—');setText('#schoolLoad',s.objectCount?'≈ '+numberFormat(s.schoolDemand)+' / '+numberFormat(s.schoolCapacity)+' мест':'—');setText('#kindergartenLoad',s.objectCount?'≈ '+numberFormat(s.kindergartenDemand)+' / '+numberFormat(s.kindergartenCapacity)+' мест':'—');setText('#green',s.objectCount?String(s.green.toFixed(2)).replace('.',',')+' га':'—');setText('#roadLength',String(s.roadKm.toFixed(2)).replace('.',',')+' км');setText('#peakShareOut',$('#peakHourShare').value+'%');setText('#peakFlow',s.objectCount?'≈ '+numberFormat(s.trips*$('#peakHourShare').value/100)+' авт./ч':'—');$('#populationFill').style.width=Math.min(95,s.residents/50)+'%';$('#tripsFill').style.width=Math.min(95,Math.max(0,s.trips/35))+'%';$('#transitFill').style.width=Math.min(95,Math.max(0,s.transitTrips/35))+'%';$('#kindergartenFill').style.width=Math.min(95,Math.max(0,s.kindergartenCapacity/(s.kindergartenDemand+s.kindergartenCapacity+1)*100))+'%';$('#parkingFill').style.width=Math.min(95,Math.max(0,s.parkingSupply/(s.parkingNeed+s.parkingSupply+1)*100))+'%';$('#schoolFill').style.width=Math.min(95,Math.max(0,s.schoolCapacity/(s.schoolDemand+s.schoolCapacity+1)*100))+'%';$('#greenFill').style.width=Math.min(95,s.green*80)+'%';$('#risk').textContent='демо-оценка';$('#risk').style.color='#8a6929';setText('#recommendation','Показатели — модельные: 12% жителей для школьного спроса, 6% для детсадов; доля ОТ задаётся выбранным режимом. Сравнивайте варианты, затем замените коэффициенты официальными данными города.');setText('#projectTag',s.objectCount?s.objectCount+' сценар. групп · '+numberFormat(s.buildingCount)+' элементов':'Сценарий пуст');setText('#mapContext',placementArmed?'Режим установки · нажмите на карту внутри района':'Объекты сценария появятся здесь после установки');setText('#builderStatus',saved?'● автосохранение · '+s.objectCount+' групп':'● '+s.objectCount+' групп · в памяти');updateProposal();drawDemand(s);renderComparison()}
+    function localPoint(lng,lat,x,y,angle,mLon,mLat){const a=angle*Math.PI/180,rx=x*Math.cos(a)-y*Math.sin(a),ry=x*Math.sin(a)+y*Math.cos(a);return[lng+rx/mLon,lat+ry/mLat]}
+    function polygonCoordinates(cx,cy,width,depth,mLon,mLat,kind,angle){const outline=kind==='park'?[[0,-.28],[.24,-.5],[.46,-.38],[.5,-.06],[.38,.36],[.08,.5],[-.36,.43],[-.5,.12],[-.38,-.3],[-.12,-.44]]:[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]],points=outline.map(([x,y])=>localPoint(cx,cy,x*width,y*depth,angle,mLon,mLat));points.push(points[0]);return[points]}
+    function projectGeometry(){const features=[];for(const item of scenarioObjects){const spec=objectTypes[item.kind],width=item.width||spec.width,depth=item.depth||spec.depth,cols=Math.ceil(Math.sqrt(item.count)),rows=Math.ceil(item.count/cols),mLon=111320*Math.cos(item.lat*Math.PI/180),mLat=110540,angle=+item.rotation||0;for(let i=0;i<item.count;i++){const col=i%cols,row=Math.floor(i/cols),dx=(col-(cols-1)/2)*(width+spec.gap),dy=(row-(rows-1)/2)*(depth+spec.gap),[cx,cy]=localPoint(item.lng,item.lat,dx,dy,angle,mLon,mLat),height=item.kind==='park'?.6:item.kind==='brt'?4:item.floors*3.2,name=item.count>1?item.name+' '+(i+1):item.name,geometry=item.kind==='road'?{type:'LineString',coordinates:[localPoint(cx,cy,-width/2,0,angle,mLon,mLat),localPoint(cx,cy,width/2,0,angle,mLon,mLat)]}:{type:'Polygon',coordinates:polygonCoordinates(cx,cy,width,depth,mLon,mLat,item.kind,angle)};features.push({type:'Feature',properties:{id:item.id,kind:item.kind,height,base:0,name,color:spec.color},geometry})}}return{type:'FeatureCollection',features}}
+    function updateProposal(){const src=map.getSource('proposal');if(src)src.setData(projectGeometry())}
+    function renderScenarioList(){const root=$('#scenarioList');root.innerHTML='';if(!scenarioObjects.length){const empty=document.createElement('div');empty.className='scenario-empty';empty.textContent='Сценарий пока пуст. Добавьте первый объект, чтобы увидеть его на 3D-карте и в аналитике.';root.append(empty);return}for(const item of scenarioObjects){const spec=objectTypes[item.kind],row=document.createElement('div');row.className='scenario-item';row.title='Нажмите, чтобы перейти к объекту';row.dataset.focus=item.id;row.style.setProperty('--item-color',spec.color);const dot=document.createElement('span');dot.className='scenario-dot';const text=document.createElement('span'),name=document.createElement('strong'),meta=document.createElement('small');name.textContent=item.name;meta.textContent=spec.label+' · '+item.count+' шт.'+(!spec.noFloors?' · '+item.floors+' эт.':'')+' · '+(item.width||spec.width)+'×'+(item.depth||spec.depth)+' м · '+item.buildYear+' г. · '+item.lat.toFixed(4)+', '+item.lng.toFixed(4);text.append(name,meta);const actions=document.createElement('span');actions.className='scenario-actions';const edit=document.createElement('button');edit.className='scenario-edit';edit.type='button';edit.dataset.edit=item.id;edit.setAttribute('aria-label','Изменить '+item.name);edit.textContent='✎';const move=document.createElement('button');move.className='scenario-edit';move.type='button';move.dataset.move=item.id;move.setAttribute('aria-label','Переместить '+item.name);move.textContent='↗';const remove=document.createElement('button');remove.className='scenario-remove';remove.type='button';remove.dataset.remove=item.id;remove.setAttribute('aria-label','Удалить '+item.name);remove.textContent='×';actions.append(edit,move,remove);row.append(dot,text,actions);root.append(row)}}
+    function versionData(id){if(id==='current')return{items:scenarioObjects,mode,name:'Текущий проект'};const v=scenarioVersions.find(item=>item.id===id);return v?{items:v.items,mode:v.mode,name:v.name}:null}
+    function renderVersionSelectors(){for(const select of [$('#compareA'),$('#compareB')]){const prior=select.value;select.innerHTML='';const current=document.createElement('option');current.value=select.id==='compareB'?'':'current';current.textContent=select.id==='compareB'?'Выберите вариант':'Текущий проект';select.append(current);for(const v of scenarioVersions){const option=document.createElement('option');option.value=v.id;option.textContent=v.name;select.append(option)}if([...select.options].some(option=>option.value===prior))select.value=prior;else if(select.id==='compareB'&&scenarioVersions.length)select.value=scenarioVersions[scenarioVersions.length-1].id}}
+    function renderComparison(){if(!$('#compareA'))return;const a=versionData($('#compareA').value||'current'),b=versionData($('#compareB').value);const root=$('#comparisonResult');root.innerHTML='';if(!a||!b){root.className='compare-empty';root.textContent='Сохраните версию сценария, чтобы увидеть разницу в населении, поездках, школах и парковках.';return}const sa=scenario(a.items,a.mode),sb=scenario(b.items,b.mode),rows=[['Жители проекта',sa.residents,sb.residents,(x,y)=>'+'+numberFormat(y-x)],['Автопоездки / сутки',sa.trips,sb.trips,(x,y)=>'+'+numberFormat(y-x)],['Парковки · потребность',sa.parkingNeed,sb.parkingNeed,(x,y)=>numberFormat(y-x)],['Парковки · проект',sa.parkingSupply,sb.parkingSupply,(x,y)=>numberFormat(y-x)],['Спрос на школьные места',sa.schoolDemand,sb.schoolDemand,(x,y)=>numberFormat(y-x)],['Новые места в школах',sa.schoolCapacity,sb.schoolCapacity,(x,y)=>numberFormat(y-x)],['Спрос на места в детсадах',sa.kindergartenDemand,sb.kindergartenDemand,(x,y)=>numberFormat(y-x)],['Места в детсадах',sa.kindergartenCapacity,sb.kindergartenCapacity,(x,y)=>numberFormat(y-x)],['Поездки на ОТ / сутки',sa.transitTrips,sb.transitTrips,(x,y)=>numberFormat(y-x)],['Новые дороги, км',sa.roadKm,sb.roadKm,(x,y)=>(y-x).toFixed(2)],['Площадь парков, га',sa.green,sb.green,(x,y)=>(y-x).toFixed(2)],['Этажная площадь, м²',sa.gfa,sb.gfa,(x,y)=>numberFormat(y-x)]];const table=document.createElement('table');table.className='compare-table';const thead=document.createElement('thead'),head=document.createElement('tr');for(const value of ['Показатель',a.name,b.name,'Δ']){const th=document.createElement('th');th.textContent=value;head.append(th)}thead.append(head);table.append(thead);const tbody=document.createElement('tbody');for(const [label,x,y,delta] of rows){const tr=document.createElement('tr');for(const value of [label,numberFormat(x),numberFormat(y),delta(x,y)]){const td=document.createElement('td');td.textContent=value;tr.append(td)}tbody.append(tr)}table.append(tbody);root.append(table)}
+    function saveScenarioVersion(){if(!scenarioObjects.length){setText('#builderStatus','● сначала добавьте объекты');return}const name=$('#variantName').value.trim()||'Вариант '+(scenarioVersions.length+1),version={id:'version-'+Date.now(),name,items:JSON.parse(JSON.stringify(scenarioObjects)),mode};scenarioVersions.push(version);if(scenarioVersions.length>6)scenarioVersions=scenarioVersions.slice(-6);try{localStorage.setItem(versionsStorageKey,JSON.stringify(scenarioVersions))}catch{}$('#variantName').value='';renderVersionSelectors();renderComparison();setText('#builderStatus','● вариант «'+name+'» сохранён')}
+    function placeConfiguredObject(point){if(movingId){const item=scenarioObjects.find(value=>value.id===movingId);if(item){item.lng=point[0];item.lat=point[1];movingId=null;placementArmed=false;$('#mapWrap').classList.remove('placing');$('#placeObject').textContent='Выбрать точку на карте';$('#placeObject').classList.remove('armed');updateOutputs();setText('#mapContext',item.name+' перемещён · '+item.lat.toFixed(4)+', '+item.lng.toFixed(4));return}}const spec=activeType(),item={id:'scenario-'+nextObjectId++,kind:objectType.value,name:objectName.value.trim()||spec.label,count:+buildings.value,floors:spec.noFloors?1:+floors.value,rotation:+rotation.value,width:Math.max(4,Math.min(500,+$('#objectWidth').value||spec.width)),depth:Math.max(4,Math.min(500,+$('#objectDepth').value||spec.depth)),units:objectType.value==='residential'?+units.value:0,residents:objectType.value==='residential'?+residentsInput.value:0,parkingSpaces:objectType.value==='residential'?+parkingInput.value:0,buildYear:Math.max(2026,Math.min(2050,+buildYear.value||2030)),lng:point[0],lat:point[1]};scenarioObjects.push(item);placementArmed=false;$('#mapWrap').classList.remove('placing');$('#placeObject').textContent='Выбрать точку на карте';$('#placeObject').classList.remove('armed');updateOutputs();setText('#mapContext',spec.label+' добавлен · '+item.lat.toFixed(4)+', '+item.lng.toFixed(4))}
+    function assistantAnswer(question){
+      const q=String(question||'').toLocaleLowerCase('ru').replace(/ё/g,'е').trim();
+      const s=scenario();
+      const has=(pattern)=>pattern.test(q);
+      const greeting=/привет|^здравствуй|^доброе утро|^добрый день|^добрый вечер/.test(q);
+      const unrelated=/погод|температур|дожд|снег|анекдот|приготов|рецепт|плов|фильм|музык|спорт|политик|столиц|математик|перевед|стих/.test(q);
+      if(greeting)return 'Здравствуйте! Я помогу разобраться с Qala Twin: картой, сценарием застройки и городскими показателями. Что хотите посмотреть?';
+      if(unrelated)return 'Я помогаю с Qala Twin и анализом городской среды. Могу подсказать, как работать с картой, добавить объект или разобраться с показателями сценария.';
+      if(has(/что ты умеешь|чем помож|возможност|как пользоваться|помощь|справк/))return 'Могу объяснить карту и её слои, помочь добавить или изменить объект, сравнить сохранённые сценарии и разобрать расчётные показатели. Данные по населению, поездкам и вместимости здесь демонстрационные.';
+      if(has(/как добавить|добавить объект|создать объект|разместить|поставить на карту|конструктор|симуляц/))return 'Откройте «Симуляция», выберите тип объекта и задайте параметры. Нажмите «Выбрать точку на карте», затем укажите место внутри границы района. Добавленный объект появится в списке и повлияет на условные показатели.';
+      if(has(/как изменить|редактир|перемест|удалить объект|убрать объект/))return 'В списке сценария используйте значки рядом с объектом: карандаш — изменить параметры, стрелка — переместить на карте, × — удалить.';
+      if(has(/карта|сло|здан|инфраструктур|останов|найти адрес|поиск/))return 'Картой можно перемещаться и менять масштаб; кнопки слоёв включают отображение зданий, дорог и зелёных зон. Поиск над картой помогает перейти к месту. Нажмите на объект карты, чтобы посмотреть доступные сведения OpenStreetMap; их полнота зависит от разметки.';
+      if(has(/сохран|сравн|вариант|сценари/))return scenarioVersions.length?'Сохранено вариантов: '+scenarioVersions.length+'. В разделе «Сценарии» выберите два варианта и нажмите «Сравнить»; сравнение показывает разницу расчётных показателей.':'Чтобы сравнить решения, сначала добавьте объекты, задайте имя и нажмите «Сохранить вариант». Затем выберите варианты в разделе «Сценарии» и нажмите «Сравнить».';
+      if(has(/отчет|отчёт|экспорт|скачать|csv|pdf|печать/))return 'Кнопка «Отчёт» открывает печатную сводку, которую можно сохранить в PDF через печать браузера. «Экспорт CSV» скачивает таблицу сценария и его объектов.';
+      if(has(/детсад|детск|садик|дошколь/)){if(!s.objectCount)return 'Пока сценарий пуст. Добавьте жилые объекты и детский сад в «Симуляции», чтобы увидеть условный спрос и количество новых мест.';const gap=Math.max(0,s.kindergartenDemand-s.kindergartenCapacity);return 'По демографическому коэффициенту модели ожидается около '+numberFormat(s.kindergartenDemand)+' дошкольников; в добавленных детсадах — примерно '+numberFormat(s.kindergartenCapacity)+' мест. Условный разрыв: '+numberFormat(gap)+'. Расчёт не учитывает существующие учреждения и их загрузку.'}
+      if(has(/школ|учеб|ученик/)){if(!s.objectCount)return 'Пока сценарий пуст. Добавьте жилые объекты и школу в «Симуляции», чтобы сравнить условный спрос на школьные места с добавленной вместимостью.';const gap=Math.max(0,s.schoolDemand-s.schoolCapacity);return 'Для '+numberFormat(s.residents)+' жителей модель оценивает спрос примерно в '+numberFormat(s.schoolDemand)+' школьных мест. В добавленных школах — около '+numberFormat(s.schoolCapacity)+' мест; условный разрыв — '+numberFormat(gap)+'. Существующие школы и их загрузка в расчёт не входят.'}
+      if(has(/парков|машин|автостоян|паркинг/)){if(!s.objectCount)return 'Пока сценарий пуст. Добавьте объекты в «Симуляции», чтобы рассчитать условную потребность и проектное предложение парковочных мест.';const gap=Math.max(0,s.parkingNeed-s.parkingSupply);return 'Модельная потребность — около '+numberFormat(s.parkingNeed)+' парковочных мест, предусмотрено в сценарии — '+numberFormat(s.parkingSupply)+'. Условная разница: '+numberFormat(gap)+'. Это оценка по встроенным коэффициентам, а не проверка по нормативам.'}
+      if(has(/транспорт|автобус|обществен|траф|пробк|дорог|поезд|час пик|мобильност/)){if(!s.objectCount)return 'Пока сценарий пуст. Добавьте объекты, чтобы увидеть модельные поездки. Реальные потоки по улицам и перекрёсткам платформа не рассчитывает.';const peak=Math.round(s.trips*$('#peakHourShare').value/100);return 'Для текущего сценария модель оценивает около '+numberFormat(s.trips)+' автомобильных и '+numberFormat(s.transitTrips)+' поездок на общественном транспорте в сутки; в условный час пик — около '+numberFormat(peak)+' автопоездок. Это параметрическая оценка: фактические потоки и заторы не моделируются.'}
+      if(has(/зел|парк|эколог|воздух/))return s.objectCount?'В сценарии предусмотрено около '+s.green.toFixed(2).replace('.',',')+' га новых парков. Качество воздуха и экологическое воздействие платформа сейчас не рассчитывает.':'Добавьте парк в сценарий, чтобы увидеть его площадь. Расчёт качества воздуха и экологического воздействия не подключён.';
+      if(has(/жител|населен|площад|этаж|объект|показател|рассчит|итог|сводк|сколько/))return s.objectCount?'Сейчас в сценарии '+s.objectCount+' групп объектов ('+numberFormat(s.buildingCount)+' шт.), около '+numberFormat(s.residents)+' жителей, '+numberFormat(s.trips)+' автопоездок в сутки и '+numberFormat(s.parkingNeed)+' требуемых парковочных мест. Показатели основаны на демонстрационных коэффициентах. Уточните, если нужен разбор конкретного показателя.':'Сценарий пока пуст. Добавьте объект через «Симуляция», чтобы появились расчётные показатели.';
+      return 'Я могу помочь с картой, объектами сценария, сравнением вариантов и показателями поездок, парковок, школ, детсадов и зелёных зон. Что именно вас интересует?';
+    }
+    function appendAssistantMessage(text,isUser=false){const node=document.createElement('div');node.className='assistant-message'+(isUser?' user':'');node.textContent=text;$('#assistantMessages').append(node);$('#assistantMessages').scrollTop=$('#assistantMessages').scrollHeight}
+    function csvEscape(value){return'"'+String(value??'').replace(/"/g,'""')+'"'}
+    function downloadScenarioCsv(){const s=scenario(),rows=[['Показатель','Значение'],['Жители проекта',s.residents],['Автопоездки в сутки',s.trips],['Парковки нужны',s.parkingNeed],['Парковки в проекте',s.parkingSupply],['Школьники по оценке',s.schoolDemand],['Новые места в школах',s.schoolCapacity],['Дошкольники по оценке',s.kindergartenDemand],['Места в детсадах',s.kindergartenCapacity],['Поездки на общественном транспорте / сутки',s.transitTrips],['Новые дороги, км',s.roadKm.toFixed(2)],['Площадь парков, га',s.green.toFixed(2)],['Этажная площадь, м²',Math.round(s.gfa)],[],['Тип объекта','Название','Количество','Этажность','Размер по оси, м','Ширина, м','Квартиры','Жители','Парковки','Год','Поворот','Широта','Долгота']];for(const item of scenarioObjects)rows.push([objectTypes[item.kind].label,item.name,item.count,objectTypes[item.kind].noFloors?'—':item.floors,item.width||objectTypes[item.kind].width,item.depth||objectTypes[item.kind].depth,item.units||'—',item.residents||'—',item.parkingSpaces||'—',item.buildYear,item.rotation,item.lat.toFixed(6),item.lng.toFixed(6)]);const csv=rows.map(row=>row.map(csvEscape).join(';')).join('\r\n'),url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='qala-twin-scenario.csv';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+    function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
+    function openPrintableReport(){const s=scenario(),rows=scenarioObjects.map(item=>'<tr><td>'+escapeHtml(item.name)+'</td><td>'+escapeHtml(objectTypes[item.kind].label)+'</td><td>'+item.count+'</td><td>'+(objectTypes[item.kind].noFloors?'—':item.floors)+'</td><td>'+(item.width||objectTypes[item.kind].width)+' × '+(item.depth||objectTypes[item.kind].depth)+'</td><td>'+item.buildYear+'</td><td>'+item.lat.toFixed(5)+', '+item.lng.toFixed(5)+'</td></tr>').join(''),mapImage=map.getCanvas().toDataURL('image/png'),reportWindow=window.open('','qala-twin-report');if(!reportWindow){setText('#builderStatus','● разрешите открытие окна для PDF');return}reportWindow.document.write('<!doctype html><html lang="ru"><meta charset="utf-8"><title>Отчёт Qala Twin</title><style>body{font:14px Arial,sans-serif;color:#17212b;margin:30px;line-height:1.45}h1{font-size:24px;margin:0}.sub{color:#607080;margin:6px 0 20px}.map{width:100%;height:360px;object-fit:cover;border:1px solid #cbd5df;border-radius:8px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.metric{padding:12px;background:#f2f6f8;border:1px solid #dbe4ea;border-radius:7px}.metric b{display:block;font-size:18px;margin-top:4px}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:8px;border-bottom:1px solid #dbe2e8;font-size:12px}th{background:#f2f6f8}.note{margin-top:18px;padding:12px;background:#fff8e8;border-left:3px solid #df9d38;font-size:12px}.foot{margin-top:20px;color:#667482;font-size:10px}@media print{body{margin:12mm}.map{height:100mm}}</style><h1>Digital Twin of Cities · Бостандыкский район</h1><div class="sub">Сценарный отчёт · '+new Date().toLocaleDateString('ru-RU')+' · расчётный год '+(scenarioObjects.length?Math.max(...scenarioObjects.map(item=>item.buildYear)):2030)+'</div><img class="map" src="'+mapImage+'" alt="Снимок 3D карты района"><div class="metrics"><div class="metric">Жители проекта<b>'+numberFormat(s.residents)+'</b></div><div class="metric">Автопоездки / сутки<b>'+numberFormat(s.trips)+'</b></div><div class="metric">Парковки нужно / есть<b>'+numberFormat(s.parkingNeed)+' / '+numberFormat(s.parkingSupply)+'</b></div><div class="metric">Школьные места добавлены<b>'+numberFormat(s.schoolCapacity)+'</b></div><div class="metric">Детсадовские места добавлены<b>'+numberFormat(s.kindergartenCapacity)+'</b></div><div class="metric">Поездки на ОТ / сутки<b>'+numberFormat(s.transitTrips)+'</b></div></div><h2>Объекты сценария</h2><table><thead><tr><th>Название</th><th>Тип</th><th>Количество</th><th>Этажность</th><th>Габариты, м</th><th>Год</th><th>Координаты</th></tr></thead><tbody>'+rows+'</tbody></table><div class="note"><b>Ограничение модели.</b> Поездки, доли школьников и дошкольников, вместимость школ и детсадов и парковки рассчитаны по демонстрационным коэффициентам. Они не заменяют транспортную модель, официальные нормы, данные о населении и фактической загрузке инфраструктуры.</div><div class="foot">Геоданные карты: OpenStreetMap contributors · OpenFreeMap. Используйте «Печать → Сохранить как PDF» в открывшемся окне.</div></html>');reportWindow.document.close();reportWindow.focus();setTimeout(()=>reportWindow.print(),700)}
+    function addLayer(layer,beforeId){if(beforeId)map.addLayer(layer,beforeId);else map.addLayer(layer)}
+    function setStyleGroupVisible(group,visible){for(const layer of map.getStyle().layers||[]){const sourceLayer=(layer['source-layer']||'').toLowerCase(),id=layer.id.toLowerCase();let match=false;if(group==='buildings')match=sourceLayer==='building';else if(group==='roads')match=['transportation','transportation_name','transportation_ref'].includes(sourceLayer)||/road|bridge|tunnel|railway|transportation/.test(id);else if(group==='parks')match=['park','landcover'].includes(sourceLayer)||/park|landcover|green/.test(id);if(match)map.setLayoutProperty(layer.id,'visibility',visible?'visible':'none')}}
+    function updateVisibleBuildingCount(){if(!mapReady||!map.getLayer('osm-building-footprints'))return;const size=map.getCanvas(),features=map.queryRenderedFeatures([[0,0],[size.width,size.height]],{layers:['osm-building-footprints']}),ids=new Set(features.map(feature=>feature.id??JSON.stringify(feature.geometry?.coordinates?.[0]?.[0]||[])));setText('#buildingStatus',numberFormat(ids.size))}
+    function updateBuildingDensity(){if(!mapReady)return;const src=map.getSource('building-density');if(!src)return;const features=map.querySourceFeatures('openmaptiles',{sourceLayer:'building'}),seen=new Set(),cells=new Map();for(const feature of features){const geometry=feature.geometry,ring=geometry?.type==='Polygon'?geometry.coordinates?.[0]:geometry?.type==='MultiPolygon'?geometry.coordinates?.[0]?.[0]:null;if(!ring?.length)continue;const lng=ring.reduce((sum,p)=>sum+p[0],0)/ring.length,lat=ring.reduce((sum,p)=>sum+p[1],0)/ring.length,key=lng.toFixed(5)+','+lat.toFixed(5);if(seen.has(key))continue;seen.add(key);const x=Math.floor(lng*111320*Math.cos(lat*Math.PI/180)/150),y=Math.floor(lat*110540/150),cellKey=x+':'+y;cells.set(cellKey,(cells.get(cellKey)||0)+1)}const density=[...cells].map(([key,count])=>{const[x,y]=key.split(':').map(Number),lat=(y+.5)*150/110540,lng=(x+.5)*150/(111320*Math.cos(lat*Math.PI/180));return{type:'Feature',properties:{count},geometry:{type:'Point',coordinates:[lng,lat]}}});src.setData({type:'FeatureCollection',features:density});if(densityActive)setText('#buildingStatus',numberFormat(seen.size))}
+    map.on('load',()=>{
+      mapReady=true;
+      map.addSource('district-outline',{type:'geojson',data:districtFeature});
+      map.addLayer({id:'district-fill',type:'fill',source:'district-outline',paint:{'fill-color':'#26a9b9','fill-opacity':.025}});
+      map.addLayer({id:'district-line',type:'line',source:'district-outline',paint:{'line-color':'#50dce8','line-width':['interpolate',['linear'],['zoom'],8,1,13,2.2],'line-opacity':.92,'line-dasharray':[2,1.3]}});
+      map.addSource('kaznu-campus',{type:'geojson',data:campusFeature});
+      map.addLayer({id:'campus-fill',type:'fill',source:'kaznu-campus',paint:{'fill-color':'#49b9a9','fill-opacity':.035}});
+      map.addLayer({id:'campus-line',type:'line',source:'kaznu-campus',paint:{'line-color':'#148f83','line-width':2.2,'line-opacity':.95}});
+      map.addLayer({id:'campus-label',type:'symbol',source:'kaznu-campus',layout:{'text-field':['get','name'],'text-font':['Noto Sans Regular'],'text-size':13,'text-anchor':'center','text-offset':[0,0]},paint:{'text-color':'#18384a','text-halo-color':'#fffdf6','text-halo-width':2}});
+      const poiGroups={education:{classes:['school','college','university','kindergarten'],color:'#3988d1'},health:{classes:['hospital','clinic','doctors','pharmacy'],color:'#d85f68'},parking:{classes:['parking'],color:'#65798e'},transit:{classes:['bus','bus_stop','station','subway','tram','railway'],color:'#10a59d'},parks:{classes:['park'],color:'#4f9b59'}};
+      for(const [group,config] of Object.entries(poiGroups))map.addLayer({id:'poi-'+group,type:'circle',source:'openmaptiles','source-layer':'poi',minzoom:12,filter:['in',['get','class'],['literal',config.classes]],paint:{'circle-color':config.color,'circle-radius':['interpolate',['linear'],['zoom'],12,3,17,7],'circle-stroke-color':'#ffffff','circle-stroke-width':1.4,'circle-opacity':.95}});
+      map.addSource('proposal',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+      map.addSource('search-result',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+      map.addLayer({id:'search-result-dot',type:'circle',source:'search-result',paint:{'circle-radius':9,'circle-color':'#ff7b42','circle-stroke-color':'#fff','circle-stroke-width':2}});
+      map.addSource('building-density',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+      map.addLayer({id:'density-circles',type:'circle',source:'building-density',paint:{'circle-radius':['interpolate',['linear'],['get','count'],1,12,10,31,30,48],'circle-color':['interpolate',['linear'],['get','count'],1,'#7bd6b0',8,'#f2c35e',22,'#e2605e'],'circle-opacity':.33,'circle-blur':.8}});
+      const scenarioColor=['match',['get','kind'],'residential','#7955c5','school','#ce862d','kindergarten','#d2789d','university','#2582a1','clinic','#c75f60','office','#447bc1','parking','#64788a','park','#4e9b59','brt','#16a5a0','road','#e19a35','#7955c5'];
+      map.addLayer({id:'proposal-footprints',type:'fill',source:'proposal',paint:{'fill-color':scenarioColor,'fill-opacity':.86}});
+      map.addLayer({id:'proposal-outline',type:'line',source:'proposal',filter:['!=',['get','kind'],'road'],paint:{'line-color':scenarioColor,'line-width':2}});
+      map.addLayer({id:'proposal-roads',type:'line',source:'proposal',filter:['==',['get','kind'],'road'],paint:{'line-color':'#505f6a','line-width':10,'line-opacity':.94}});
+      map.addLayer({id:'proposal-road-centre',type:'line',source:'proposal',filter:['==',['get','kind'],'road'],paint:{'line-color':'#e7a843','line-width':2,'line-dasharray':[2,1.2]}});
+      map.addLayer({id:'proposal-3d',type:'fill-extrusion',source:'proposal',minzoom:13,paint:{'fill-extrusion-color':scenarioColor,'fill-extrusion-height':['get','height'],'fill-extrusion-base':['get','base'],'fill-extrusion-opacity':.98}});
+      const firstLabel=map.getStyle().layers.find(l=>l.type==='symbol')?.id;
+      addLayer({id:'osm-building-footprints',type:'fill',source:'openmaptiles','source-layer':'building',minzoom:12.5,paint:{'fill-color':['interpolate',['linear'],['coalesce',['get','render_height'],8],0,'#d9e2e2',20,'#c9d7d8',60,'#b7c8cf',140,'#b7a9c8'],'fill-opacity':.98}},firstLabel);
+      addLayer({id:'osm-building-edges',type:'line',source:'openmaptiles','source-layer':'building',minzoom:13.2,paint:{'line-color':'#435c68','line-opacity':.78,'line-width':['interpolate',['linear'],['zoom'],13,.45,16,1.05]}},firstLabel);
+      addLayer({id:'osm-buildings-3d',type:'fill-extrusion',source:'openmaptiles','source-layer':'building',minzoom:13.25,filter:['!=',['get','hide_3d'],true],paint:{'fill-extrusion-color':['interpolate',['linear'],['max',9,['coalesce',['get','render_height'],12]],0,'#d6e0df',18,'#c2d4d5',55,'#9fbfc4',140,'#a99ac1'],'fill-extrusion-height':['interpolate',['linear'],['zoom'],13.2,0,14.3,['max',9,['coalesce',['get','render_height'],12]]],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':1}},firstLabel);
+      for(const layer of map.getStyle().layers||[])if(layer['source-layer']==='poi')map.setLayoutProperty(layer.id,'visibility','none');
+      $$('.layer-toggle[data-layer]').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.layer,on=!btn.classList.contains('active');btn.classList.toggle('active',on);if(key==='buildings'){['osm-building-footprints','osm-building-edges','osm-buildings-3d'].forEach(id=>map.setLayoutProperty(id,'visibility',on?'visible':'none'));setStyleGroupVisible(key,on)}else if(key==='roads'){setStyleGroupVisible(key,on);['proposal-roads','proposal-road-centre'].forEach(id=>map.setLayoutProperty(id,'visibility',on?'visible':'none'))}else if(key==='parks'){setStyleGroupVisible(key,on);map.setLayoutProperty('poi-parks','visibility',on?'visible':'none')}else if(key==='density'){densityActive=on;map.setLayoutProperty('density-circles','visibility',on?'visible':'none');if(on)updateBuildingDensity();else setText('#buildingStatus','ГОТОВО')}else if(['education','health','parking','transit'].includes(key))map.setLayoutProperty('poi-'+key,'visibility',on?'visible':'none');else{const ids=key==='campus'?['campus-fill','campus-line','campus-label']:['district-fill','district-line'];ids.forEach(id=>map.setLayoutProperty(id,'visibility',on?'visible':'none'))}}));
+      map.moveLayer('proposal-footprints');map.moveLayer('proposal-outline');map.moveLayer('proposal-roads');map.moveLayer('proposal-road-centre');map.moveLayer('proposal-3d');
+      map.addLayer({id:'proposal-labels',type:'symbol',source:'proposal',minzoom:14,filter:['!=',['get','kind'],'road'],layout:{'text-field':['get','name'],'text-font':['Noto Sans Regular'],'text-size':11,'text-anchor':'center','text-allow-overlap':false},paint:{'text-color':'#fff','text-halo-color':'#263142','text-halo-width':1.6}});
+      map.on('click',e=>{const p=[e.lngLat.lng,e.lngLat.lat];if(placementArmed){if(!pointInRing(p,districtRing)){setText('#mapContext','Точка должна быть внутри границы Бостандыкского района');$('#mapContext').classList.add('warn');return}$('#mapContext').classList.remove('warn');placeConfiguredObject(p);return}const features=map.queryRenderedFeatures(e.point,{layers:['proposal-3d','proposal-roads','proposal-road-centre','osm-building-footprints','campus-fill','poi-education','poi-health','poi-parking','poi-transit','poi-parks']}),feature=features[0];if(feature){showObjectCard(feature,e.lngLat);setText('#mapContext',feature.properties?.name||feature.properties?.class||'Объект выбран')}else{setText('#mapContext','Точка карты · '+e.lngLat.lat.toFixed(5)+', '+e.lngLat.lng.toFixed(5));$('#objectDetails').hidden=true;$('#objectEmpty').hidden=false;setText('#objectEmpty','В этой точке нет размеченного объекта OSM. Можно поставить проект здесь.') }});
+      map.on('moveend',()=>{if(densityActive)updateBuildingDensity()});map.on('idle',updateVisibleBuildingCount);
+      updateVisibleBuildingCount();setText('#mapContext','Выберите тип объекта и нажмите «Выбрать точку на карте»');
+      map.fitBounds(districtBounds,{padding:{top:70,bottom:70,left:45,right:45},duration:0,pitch:15});
+      setTimeout(()=>{if(mapReady)map.easeTo({center,zoom:15.25,pitch:40,bearing:-18,duration:1000})},350);
+      updateOutputs();
+    });
+    map.on('error',e=>{if(!mapReady)setText('#buildingStatus','НЕТ СВЯЗИ');if(!mapReady)setText('#mapContext','Не удалось загрузить карту. Проверьте интернет-соединение.')});
+    objectType.addEventListener('change',updateTypeControls);
+    $$('#transport button').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.mode;$$('#transport button').forEach(b=>b.classList.toggle('active',b===btn));updateOutputs()}));
+    renderVersionSelectors();updateTypeControls();buildings.addEventListener('input',()=>setText('#buildingsOut',buildings.value+' шт.'));floors.addEventListener('input',()=>setText('#floorsOut',floors.value+' этажей'));rotation.addEventListener('input',()=>setText('#rotationOut',rotation.value+'°'));$('#peakHourShare').addEventListener('input',updateOutputs);$('#searchButton').addEventListener('click',searchMap);$('#mapSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchMap()}});$('#searchResults').addEventListener('keydown',e=>{if(e.key==='Escape')$('#searchResults').hidden=true});$('#saveVariant').addEventListener('click',saveScenarioVersion);$('#compareA').addEventListener('change',renderComparison);$('#compareB').addEventListener('change',renderComparison);$('#compareButton').addEventListener('click',renderComparison);
+    $('#placeObject').addEventListener('click',()=>{if(movingId){movingId=null;placementArmed=false;$('#mapWrap').classList.remove('placing');$('#placeObject').textContent='Выбрать точку на карте';$('#placeObject').classList.remove('armed');updateOutputs();return}if(editingId){const item=scenarioObjects.find(o=>o.id===editingId);if(item){item.kind=objectType.value;item.name=objectName.value.trim()||activeType().label;item.count=+buildings.value;item.floors=activeType().noFloors?1:+floors.value;item.rotation=+rotation.value;item.width=Math.max(4,Math.min(500,+$('#objectWidth').value||activeType().width));item.depth=Math.max(4,Math.min(500,+$('#objectDepth').value||activeType().depth));item.units=objectType.value==='residential'?+units.value:0;item.residents=objectType.value==='residential'?+residentsInput.value:0;item.parkingSpaces=objectType.value==='residential'?+parkingInput.value:0;item.buildYear=Math.max(2026,Math.min(2050,+buildYear.value||2030));editingId=null;$('#placeObject').textContent='Выбрать точку на карте';$('#placeObject').classList.remove('armed');updateOutputs();return}}if(!mapReady){setText('#builderStatus','● карта ещё загружается');return}placementArmed=true;$('#mapWrap').classList.add('placing');$('#placeObject').textContent='Теперь нажмите на карте';$('#placeObject').classList.add('armed');$('#mapContext').classList.remove('warn');setText('#mapContext','Режим установки · выберите место внутри района');setText('#builderStatus','● ждём точку на карте')});
+    $('#scenarioList').addEventListener('click',e=>{const remove=e.target.closest('[data-remove]');if(remove){scenarioObjects=scenarioObjects.filter(item=>item.id!==remove.dataset.remove);if(editingId===remove.dataset.remove){editingId=null;$('#placeObject').textContent='Выбрать точку на карте';$('#placeObject').classList.remove('armed')}if(movingId===remove.dataset.remove){movingId=null;placementArmed=false;$('#mapWrap').classList.remove('placing');$('#placeObject').textContent='Выбрать точку на карте';$('#placeObject').classList.remove('armed')}updateOutputs();return}const move=e.target.closest('[data-move]');if(move){const item=scenarioObjects.find(o=>o.id===move.dataset.move);if(!item)return;editingId=null;movingId=item.id;placementArmed=true;$('#mapWrap').classList.add('placing');$('#placeObject').textContent='Указать новое место на карте';$('#placeObject').classList.add('armed');setText('#mapContext','Перемещение · укажите новую точку внутри границы района');setText('#builderStatus','● переносим «'+item.name+'»');map.flyTo({center:[item.lng,item.lat],zoom:16.4,pitch:45,bearing:map.getBearing(),duration:600});return}const edit=e.target.closest('[data-edit]');if(edit){const item=scenarioObjects.find(o=>o.id===edit.dataset.edit);if(!item)return;placementArmed=false;movingId=null;$('#mapWrap').classList.remove('placing');editingId=item.id;objectType.value=item.kind;updateTypeControls();objectName.value=item.name;buildings.value=item.count;floors.value=item.floors;rotation.value=item.rotation;$('#objectWidth').value=item.width??objectTypes[item.kind].width;$('#objectDepth').value=item.depth??objectTypes[item.kind].depth;units.value=item.units??Math.round((item.width||objectTypes[item.kind].width)*(item.depth||objectTypes[item.kind].depth)*item.count*item.floors/60);residentsInput.value=item.residents??Math.round((item.width||objectTypes[item.kind].width)*(item.depth||objectTypes[item.kind].depth)*item.count*item.floors*.72/32);parkingInput.value=item.parkingSpaces??Math.round((item.units??item.count*item.floors*8)*.5);buildYear.value=item.buildYear;setText('#buildingsOut',item.count+' шт.');setText('#floorsOut',item.floors+' этажей');setText('#rotationOut',item.rotation+'°');$('#placeObject').textContent='Сохранить изменения';$('#placeObject').classList.add('armed');setText('#builderStatus','● редактирование объекта');return}const row=e.target.closest('[data-focus]'),item=row&&scenarioObjects.find(o=>o.id===row.dataset.focus);if(item)map.flyTo({center:[item.lng,item.lat],zoom:16.6,pitch:48,bearing:map.getBearing(),duration:850})});
+    $$('.nav-item[data-target]').forEach(btn=>btn.addEventListener('click',()=>{const target=btn.dataset.target;if(target==='report')$('#report').click();else if(target==='assistant'){ $('#assistant').hidden=false;$('#assistantInput').focus()}else document.getElementById(target)?.scrollIntoView({behavior:'smooth',block:'start'});$$('.nav-item').forEach(item=>item.classList.toggle('active',item===btn))}));
+    $('#report').addEventListener('click',openPrintableReport);$('#reportCsv').addEventListener('click',downloadScenarioCsv);$('#assistantLaunch').addEventListener('click',()=>{$('#assistant').hidden=!$('#assistant').hidden;if(!$('#assistant').hidden)$('#assistantInput').focus()});$('#assistantClose').addEventListener('click',()=>$('#assistant').hidden=true);$('#assistantForm').addEventListener('submit',e=>{e.preventDefault();const input=$('#assistantInput'),question=input.value.trim();if(!question)return;appendAssistantMessage(question,true);input.value='';appendAssistantMessage(assistantAnswer(question))});document.addEventListener('click',e=>{if(!e.target.closest('.global-search'))$('#searchResults').hidden=true});
+    $('#fitDistrict').addEventListener('click',()=>map.fitBounds(districtBounds,{padding:60,duration:850,pitch:20}));
+    $('#showCampus').addEventListener('click',()=>map.flyTo({center,zoom:15.5,pitch:42,bearing:-18,duration:1000}));
+    $('#rotateLeft').addEventListener('click',()=>map.rotateTo(map.getBearing()-30,{duration:350}));
+    $('#rotateRight').addEventListener('click',()=>map.rotateTo(map.getBearing()+30,{duration:350}));
+    $('#resetView').addEventListener('click',()=>map.flyTo({center,zoom:15.25,pitch:40,bearing:-18,duration:800}));
+    window.addEventListener('resize',()=>map.resize());
+
+    /* ===================================================================
+       ЛОГИКА МОНЕТИЗАЦИИ И ПОДПИСОК QALA TWIN
+       =================================================================== */
+    const subscriptionStorageKey = 'qalaTwinSubscription';
+    const plansCatalog = {
+      day: {
+        id: 'day',
+        title: 'Расширенный доступ · На 1 день',
+        shortName: 'PRO · 1 день',
+        price: 999,
+        priceFormatted: '999 ₸',
+        payBtnText: 'Оплатить 999 ₸',
+        days: 1,
+        desc: 'Полный расширенный доступ ко всем функциям Qala Twin на 24 часа'
+      },
+      month: {
+        id: 'month',
+        title: 'Расширенный доступ · На 1 месяц',
+        shortName: 'PRO · 1 месяц',
+        price: 24999,
+        priceFormatted: '24 999 ₸',
+        payBtnText: 'Оплатить 24 999 ₸',
+        days: 30,
+        desc: 'Полный расширенный доступ ко всем функциям Qala Twin на 30 дней'
+      },
+      year: {
+        id: 'year',
+        title: 'Расширенный доступ · На 1 год',
+        shortName: 'PRO · 1 год',
+        price: 239999,
+        priceFormatted: '239 999 ₸',
+        payBtnText: 'Оплатить 239 999 ₸',
+        days: 365,
+        desc: 'Полный расширенный доступ ко всем функциям Qala Twin на 365 дней'
+      },
+      trial: {
+        id: 'trial',
+        title: 'Пробная подписка · 7 дней',
+        shortName: 'PRO · Триал 7 дней',
+        price: 0,
+        priceFormatted: '0 ₸',
+        payBtnText: 'Активировать 7 дней за 0 ₸',
+        days: 7,
+        desc: '7 дней полного доступа бесплатно, далее 24 999 ₸/мес при продлении'
+      }
+    };
+
+    const paymentMethodsNames = {
+      card: 'Банковская карта (Visa / Mastercard)',
+      kaspi: 'Kaspi Gold / Kaspi Pay',
+      apple_google: 'Apple Pay / Google Pay'
+    };
+
+    let selectedPlanKey = 'month';
+    let selectedPayMethod = 'card';
+
+    function loadSubscription() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(subscriptionStorageKey) || 'null');
+        if (!raw || !raw.expiresAt) return null;
+        if (new Date(raw.expiresAt).getTime() < Date.now()) return null;
+        return raw;
+      } catch {
+        return null;
+      }
+    }
+
+    function saveSubscription(sub) {
+      try {
+        localStorage.setItem(subscriptionStorageKey, JSON.stringify(sub));
+      } catch {}
+    }
+
+    function formatRuDate(isoString) {
+      const d = new Date(isoString);
+      return d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+
+    function renderSubscriptionUI() {
+      const activeSub = loadSubscription();
+      const sidebarTag = $('#sidebarPlanTag');
+      const sidebarDesc = $('#sidebarPlanDesc');
+      const topbarLabel = $('#topbarPlanLabel');
+      const modalBadge = $('#modalCurrentPlanBadge');
+
+      if (activeSub) {
+        const until = formatRuDate(activeSub.expiresAt);
+        sidebarTag.textContent = '✦ ' + activeSub.shortName;
+        sidebarTag.classList.add('pro');
+        sidebarDesc.textContent = 'Расширенный доступ активен до ' + until;
+        topbarLabel.textContent = activeSub.shortName + ' · до ' + until;
+        modalBadge.textContent = 'Активен: ' + activeSub.shortName + ' (до ' + until + ')';
+        modalBadge.classList.add('pro');
+      } else {
+        sidebarTag.textContent = 'Базовый план';
+        sidebarTag.classList.remove('pro');
+        sidebarDesc.textContent = 'Оформите подписку для полного доступа к 3D-аналитике и AI';
+        topbarLabel.textContent = 'Сменить план';
+        modalBadge.textContent = 'Текущий: Базовый план';
+        modalBadge.classList.remove('pro');
+      }
+    }
+
+    // Открытие / закрытие страницы тарифов
+    function openPricingOverlay() {
+      renderSubscriptionUI();
+      $('#pricingOverlay').hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePricingOverlay() {
+      $('#pricingOverlay').hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    $('#sidebarUpgradeBtn').addEventListener('click', openPricingOverlay);
+    $('#topbarUpgradeBtn').addEventListener('click', openPricingOverlay);
+    $('#closePricingBtn').addEventListener('click', closePricingOverlay);
+
+    // Управление шагами Checkout
+    function setCheckoutStep(step) {
+      $('#checkoutStep1').hidden = step !== 1;
+      $('#checkoutStep2').hidden = step !== 2;
+      $('#checkoutStep3').hidden = step !== 3;
+      $('#orderSummaryBox').hidden = step === 3;
+
+      for (let i = 1; i <= 3; i++) {
+        const pill = $('#stepPill' + i);
+        pill.classList.remove('active', 'done');
+        if (i < step) pill.classList.add('done');
+        else if (i === step) pill.classList.add('active');
+      }
+    }
+
+    function openCheckoutModal(planKey) {
+      const plan = plansCatalog[planKey] || plansCatalog.month;
+      selectedPlanKey = plan.id;
+
+      setText('#checkoutTitle', 'Оформление подписки');
+      setText('#checkoutSubtitle', plan.title);
+      setText('#summaryPlanName', plan.title);
+      setText('#summaryPlanDesc', plan.desc);
+      setText('#summaryPlanPrice', plan.priceFormatted);
+      setText('#submitPaymentBtn', plan.payBtnText);
+      $('#cardFormError').textContent = '';
+
+      setCheckoutStep(1);
+      $('#checkoutBackdrop').hidden = false;
+    }
+
+    function closeCheckoutModal() {
+      $('#checkoutBackdrop').hidden = true;
+    }
+
+    // Клики по всем кнопкам «Оформить подписку» (День, Месяц, Год, Пробная 7 дней)
+    $$('[data-plan]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openCheckoutModal(btn.dataset.plan);
+      });
+    });
+
+    $('#checkoutCloseBtn').addEventListener('click', closeCheckoutModal);
+    $('#cancelStep1Btn').addEventListener('click', closeCheckoutModal);
+    $('#checkoutBackdrop').addEventListener('click', e => {
+      if (e.target === $('#checkoutBackdrop')) closeCheckoutModal();
+    });
+
+    // Выбор способа оплаты на Шаге 1
+    $$('#payMethodsList .pay-method').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedPayMethod = btn.dataset.method;
+        $$('#payMethodsList .pay-method').forEach(el => el.classList.toggle('selected', el === btn));
+      });
+    });
+
+    $('#toStep2Btn').addEventListener('click', () => {
+      const methodTitle = selectedPayMethod === 'kaspi'
+        ? 'KASPI GOLD / KASPI PAY'
+        : selectedPayMethod === 'apple_google'
+          ? 'APPLE PAY / GOOGLE PAY (КАРТА)'
+          : 'БАНКОВСКАЯ КАРТА';
+      setText('#previewMethodLabel', methodTitle);
+      setCheckoutStep(2);
+      $('#cardNumberInput').focus();
+    });
+
+    $('#backToStep1Btn').addEventListener('click', () => {
+      $('#cardFormError').textContent = '';
+      setCheckoutStep(1);
+    });
+
+    // Форматирование и живое обновление превью карты
+    const cardNumberInput = $('#cardNumberInput');
+    const cardExpiryInput = $('#cardExpiryInput');
+    const cardCvvInput = $('#cardCvvInput');
+    const cardHolderInput = $('#cardHolderInput');
+
+    cardNumberInput.addEventListener('input', () => {
+      const digits = cardNumberInput.value.replace(/\D/g, '').slice(0, 16);
+      const formatted = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+      cardNumberInput.value = formatted;
+      cardNumberInput.classList.remove('invalid');
+
+      setText('#previewCardNumber', formatted || '•••• •••• •••• ••••');
+      if (digits.startsWith('4')) setText('#previewNetworkLabel', 'VISA');
+      else if (/^5[1-5]/.test(digits) || /^2[2-7]/.test(digits)) setText('#previewNetworkLabel', 'MASTERCARD');
+      else if (digits.startsWith('4400') || digits.startsWith('5169')) setText('#previewNetworkLabel', 'KASPI GOLD');
+      else setText('#previewNetworkLabel', 'VISA / MC');
+    });
+
+    cardExpiryInput.addEventListener('input', () => {
+      let digits = cardExpiryInput.value.replace(/\D/g, '').slice(0, 4);
+      if (digits.length >= 3) {
+        digits = digits.slice(0, 2) + '/' + digits.slice(2);
+      }
+      cardExpiryInput.value = digits;
+      cardExpiryInput.classList.remove('invalid');
+      setText('#previewCardExpiry', digits || 'MM/YY');
+    });
+
+    cardCvvInput.addEventListener('input', () => {
+      cardCvvInput.value = cardCvvInput.value.replace(/\D/g, '').slice(0, 3);
+      cardCvvInput.classList.remove('invalid');
+    });
+
+    cardHolderInput.addEventListener('input', () => {
+      cardHolderInput.value = cardHolderInput.value.replace(/[^a-zA-Z\s'-]/g, '').toUpperCase();
+      cardHolderInput.classList.remove('invalid');
+      setText('#previewCardHolder', cardHolderInput.value.trim() || 'CARDHOLDER NAME');
+    });
+
+    // Валидация и проведение оплаты на Шаге 2
+    $('#checkoutStep2').addEventListener('submit', e => {
+      e.preventDefault();
+      const errorBox = $('#cardFormError');
+      errorBox.textContent = '';
+
+      const rawCard = cardNumberInput.value.replace(/\s+/g, '');
+      const expiry = cardExpiryInput.value.trim();
+      const cvv = cardCvvInput.value.trim();
+      const holder = cardHolderInput.value.trim();
+
+      if (rawCard.length < 16) {
+        cardNumberInput.classList.add('invalid');
+        errorBox.textContent = 'Введите корректный 16-значный номер карты.';
+        cardNumberInput.focus();
+        return;
+      }
+
+      if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry)) {
+        cardExpiryInput.classList.add('invalid');
+        errorBox.textContent = 'Укажите срок действия карты в формате ММ/ГГ.';
+        cardExpiryInput.focus();
+        return;
+      }
+
+      if (cvv.length !== 3) {
+        cardCvvInput.classList.add('invalid');
+        errorBox.textContent = 'Введите 3-значный код безопасности (CVV/CVC) на обороте карты.';
+        cardCvvInput.focus();
+        return;
+      }
+
+      if (holder.length < 3) {
+        cardHolderInput.classList.add('invalid');
+        errorBox.textContent = 'Укажите имя и фамилию владельца карты латиницей.';
+        cardHolderInput.focus();
+        return;
+      }
+
+      const submitBtn = $('#submitPaymentBtn');
+      const plan = plansCatalog[selectedPlanKey];
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Обработка платежа...';
+
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = plan.payBtnText;
+
+        const now = new Date();
+        const expires = new Date(now.getTime() + plan.days * 24 * 60 * 60 * 1000);
+        const txId = 'QT-' + Math.floor(100000 + Math.random() * 900000);
+
+        const subscriptionData = {
+          planId: plan.id,
+          shortName: plan.shortName,
+          title: plan.title,
+          priceFormatted: plan.priceFormatted,
+          method: paymentMethodsNames[selectedPayMethod],
+          cardLast4: rawCard.slice(-4),
+          activatedAt: now.toISOString(),
+          expiresAt: expires.toISOString(),
+          txId
+        };
+
+        saveSubscription(subscriptionData);
+        renderSubscriptionUI();
+
+        setText('#receiptPlan', plan.title);
+        setText('#receiptAmount', plan.priceFormatted);
+        setText('#receiptMethod', paymentMethodsNames[selectedPayMethod] + ' •••• ' + rawCard.slice(-4));
+        setText('#receiptValidUntil', formatRuDate(expires.toISOString()));
+        setText('#receiptTxId', txId);
+
+        setCheckoutStep(3);
+      }, 1100);
+    });
+
+    $('#finishCheckoutBtn').addEventListener('click', () => {
+      closeCheckoutModal();
+      closePricingOverlay();
+      setText('#mapContext', '✦ Подписка Qala Twin активна · все инструменты разблокированы');
+    });
+
+    // Закрытие оверлея по Escape
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (!$('#checkoutBackdrop').hidden) closeCheckoutModal();
+        else if (!$('#pricingOverlay').hidden) closePricingOverlay();
+      }
+    });
+
+    // Инициализация статуса подписки при загрузке
+    renderSubscriptionUI();
+  </script>
+</body>
+</html>
